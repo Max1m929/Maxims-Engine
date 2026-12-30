@@ -192,3 +192,11 @@ For the portable build cross-check, use `python -B context.py --project`.
 This replaces the filler with synthetic Python modules, uses the exact
 650- and 471,165-character slices from the measurement, and sets budget
 zero for every request including retrieval. The modules are text only.
+
+On the V5.2 experimental branch, run `python -B context.py --project-192k`
+against a fresh Performance server with lookup 3 and peer exchange to
+test a 701,921-character slice with eight padding words. The 129k and
+192k project modes repeat the long story after the reference question.
+Check `input_tokens`, `cache_n`, `correct` and `same_tokens` in the output.
+The initial long story should have zero cached tokens. Token hashes
+include the inserted reasoning boundary; rates count generated tokens only.

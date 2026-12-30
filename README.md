@@ -30,6 +30,8 @@ Both profiles now use a fixed one-token first phase for zero-budget requests.
 
 At **129,006 input tokens**, Performance improved from **19.30 to 71.52 tok/s**
 with identical generated IDs in a controlled story test on two P100s.
+At **192,006 fresh input tokens**, the longer document yielded
+**72.59 tok/s** over 256 generated tokens after 428.67 s of prefill.
 [Protocol and limits](BENCHMARKS.md#controlled-long-context-experiment).
 The V5.1 RC is on `main`.
 

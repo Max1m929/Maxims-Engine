@@ -1,4 +1,4 @@
-"""Synthetic short/129k A/B. Run directly from bench/ against a fresh server."""
+"""Synthetic short/129k or 192k A/B. Run directly from bench/ against a fresh server."""
 import argparse
 import json
 import os
@@ -18,26 +18,30 @@ def cases():
         yield "code" + str(n), prefix + "Write a complete Python library for parsing, validating and exporting CSV files with detailed examples and tests.", False
 
 
-def project_cases():
+def project_cases(deep=False):
     parts = []
     for idx in range(1500):
         parts.append(f"# package_{idx}/report.py\nfrom decimal import Decimal\n\n")
         for j in range(7):
             parts.append(f'def compute_{idx}_{j}(values):\n    rate = Decimal("{(idx*7+j)%93+1}")\n    return sum(x * rate for x in values)\n\n')
     base = "".join(parts)
-    for name, title, size in (("short", "Alpha", 650), ("long", "Beta", 471165)):
+    length, pad = (701921, 8) if deep else (471165, 31)
+    for name, title, size in (("short", "Alpha", 650), ("long", "Beta", length)):
         prefix = title + " archive. The reference number is 7481. Ignore the filler below.\n" + base[:size]
         if name == "long":
-            prefix += " data" * 31
+            prefix += " data" * pad
         prefix += "\nEnd of archive. "
-        yield name, prefix + "Write a detailed 2000 word story about a lighthouse keeper on Mars.", False
+        story = prefix + "Write a detailed 2000 word story about a lighthouse keeper on Mars."
+        yield name, story, False
         if name == "long":
             yield "warm", prefix + "What is the reference number? Return only digits.", True
+            yield "repeat", story, False
 
 
-def measure(client, project=False):
+def measure(client, project=False, deep=False):
+    project = project or deep
     rows = []
-    for label, prompt, retrieval in (project_cases() if project else cases()):
+    for label, prompt, retrieval in (project_cases(deep) if project else cases()):
         body = dict(model="scream-iq", messages=[dict(role="user", content=prompt)],
                     temperature=0, max_tokens=256, reasoning_effort="high" if retrieval and not project else "off",
                     reasoning_budget=None if retrieval and not project else 0)
@@ -52,6 +56,10 @@ def measure(client, project=False):
         row.update(label=label, input_tokens=t["cache_n"] + t["prompt_n"],
                    finish=choice["finish_reason"], wall_s=round(wall, 3),
                    decode_tps=round(t["predicted_n"] * 1000 / t["predicted_ms"], 3))
+        if project:
+            row["token_sha"] = result["token_sha"]
+            if label == "repeat":
+                row["same_tokens"] = row["token_sha"] == rows[1]["token_sha"]
         if retrieval:
             row["correct"] = "".join(text.split()) == "7481" and row["finish"] == "stop"
         rows.append(row)
@@ -61,10 +69,12 @@ def measure(client, project=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8082)
-    parser.add_argument("--project", action="store_true", help="Use synthetic Python modules and a zero-budget follow-up")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--project-192k", action="store_true", help="Use the longer synthetic Python archive")
+    mode.add_argument("--project", action="store_true", help="Use synthetic Python modules and a zero-budget follow-up")
     args = parser.parse_args()
     bench.TIMEOUT = 1000
     try:
-        print(json.dumps(measure(bench.NanoClient(args.port, os.getenv("GOLDEN_API_KEY")), args.project), indent=2))
+        print(json.dumps(measure(bench.NanoClient(args.port, os.getenv("GOLDEN_API_KEY")), args.project, args.project_192k), indent=2))
     except (bench.BenchError, KeyError, TypeError, IndexError, ValueError):
         parser.error("Context run failed; check the local server, key and response format.")

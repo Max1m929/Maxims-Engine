@@ -176,3 +176,18 @@ correct; it took only four generated tokens, too few for a rate claim.
 One run per arm; this is a throughput comparison, not a long-context
 quality benchmark. Run `python -B bench/context.py --project` against
 a fresh server to exercise the short story, long story and follow-up.
+
+### 192k input on V5.2 Performance
+
+Using the same fixed-start protocol, a longer synthetic Python archive
+and the same story instruction, the initial **192,006 fresh input tokens**
+took 428.671 s to read. The model generated 256 tokens at **72.591 tok/s**
+(432.770 s end to end). A follow-up retrieved the correct number from the
+beginning: 188,416 reused + 3,584 new tokens, 8.545 s prefill and 9.160 s
+total. Repeating the story reused 188,416 tokens, read 3,590 and generated
+the same 256 tokens at **72.932 tok/s**. Both stories hit the output cap.
+The GPUs peaked at 67 and 66 °C, with at least 1,212 MiB free per card
+in the samples. This is one document and one retrieval probe. The 129k
+and 192k outputs differ, and index scoring splits across GPUs above
+131,072 positions; these rates do not establish constant scaling.
+Reproduce with `python -B bench/context.py --project-192k`.
