@@ -8,6 +8,12 @@
 Measured with V5.1 Performance, peer exchange and a 125 W limit per GPU.
 This measures code generation speed, not code correctness.
 
+**Why 32 GB matters.** [Scream-P100](https://github.com/Megla123/Scream-P100/blob/1f8c019ca5f4eb7e4c8dca5c52a6ef0a3f003880/README.md#L700)
+reports higher rates: 153 tok/s writing new code and 180 tok/s editing a file.
+Both systems use two 16 GB P100s at 125 W each. Our goal is to run Nano
+on a 32 GB workstation. [Different hosts, models and tests](BENCHMARKS.md#comparison-with-scream-p100)
+make these figures unsuitable for a head-to-head ranking.
+
 Run **NemoChonk Nano 95B A7B Preview** locally on two 16 GB Tesla P100 PCIe
 cards. This Linux source release candidate targets the **UD-IQ2_XXS** GGUF
 and its Q8 vision projector. It serves one request at a time through an

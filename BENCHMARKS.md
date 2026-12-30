@@ -7,6 +7,20 @@ development builds with peer exchange, a temporary IOMMU-off boot and
 external cooling and fault monitoring. The portable launcher defaults to
 host exchange. No power or boot configuration is changed by the package.
 
+## Comparison with Scream-P100
+
+[Scream-P100, 30 December 2026](https://github.com/Megla123/Scream-P100/blob/1f8c019ca5f4eb7e4c8dca5c52a6ef0a3f003880/README.md#L700)
+reports **153 tok/s for new code** and **180 tok/s for a file edit** with
+Nano MXFP4. Its [HPE DL380 Gen10](https://github.com/Megla123/Scream-P100/blob/1f8c019ca5f4eb7e4c8dca5c52a6ef0a3f003880/README.md#L353-L356)
+has two Xeon Bronze 3106 CPUs and 104 GB of RAM, with one P100 per CPU.
+Our Dell uses one Xeon W-2125 and 32 GB of RAM. Both hosts have two
+16 GB P100 PCIe cards at 125 W each.
+
+We measured Nano UD-IQ2_XXS with lookup drafting on 80 Python prompts.
+Our peak is the fastest individual prompt, not a file-edit benchmark.
+The workload, weight format, drafting method and host differ. These tests
+do not isolate the effect of RAM, CPU or PCIe topology on throughput.
+
 ## Reasoning and answer quality
 
 Same 100 math and 100 logic prompts in German, temperature 0, maximum 160
