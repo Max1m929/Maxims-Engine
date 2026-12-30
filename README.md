@@ -2,6 +2,12 @@
 
 # Maxims Engine
 
+## 95B on two P100s. Over 100 tok/s on 79 of 80 Python prompts.
+
+**129.51 tok/s peak** and **115.47 tok/s overall** on [Python80](BENCHMARKS.md#generation-speed).
+Measured with V5.1 Performance, peer exchange and a 125 W limit per GPU.
+This measures code generation speed, not code correctness.
+
 Run **NemoChonk Nano 95B A7B Preview** locally on two 16 GB Tesla P100 PCIe
 cards. This Linux source release candidate targets the **UD-IQ2_XXS** GGUF
 and its Q8 vision projector. It serves one request at a time through an
