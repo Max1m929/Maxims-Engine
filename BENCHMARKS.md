@@ -191,3 +191,29 @@ in the samples. This is one document and one retrieval probe. The 129k
 and 192k outputs differ, and index scoring splits across GPUs above
 131,072 positions; these rates do not establish constant scaling.
 Reproduce with `python -B bench/context.py --project-192k`.
+
+### V5.2 context sweep and quality control
+
+One fresh Python archive per length, the same story instruction, 256 tokens
+generated per request. The 192k row comes from the separate run above.
+The 129k row is a second run of the controlled GPU-index configuration.
+
+| Input tokens | Prefill (s) | Decode (tok/s) |
+|---:|---:|---:|
+| 235 | 0.552 | 88.646 |
+| 4097 | 8.294 | 84.177 |
+| 16385 | 33.981 | 79.078 |
+| 32768 | 69.007 | 77.734 |
+| 65536 | 140.992 | 75.960 |
+| 129006 | 285.318 | 73.074 |
+| 192006 | 428.671 | 72.591 |
+
+Eight additional prompts from the speed suite shared 126,976 cached tokens
+at 129,009–129,036 total input tokens. With a zero reasoning budget they
+pooled **73.625 tok/s**. Seven reached 256 tokens and the repetition prompt
+stopped at 69. These outputs were not graded.
+
+On the same 200 short math and logic cases, V5.2 Performance matched all
+200 V5.1 Performance token sequences, texts and finish reasons. It scored
+96/100 math and 69/100 logic at 91.311 tok/s, 279.176 s total and 1.692 s
+per correct answer. This checks short-task parity, not accuracy at 192k.
