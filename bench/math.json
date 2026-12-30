@@ -1,0 +1,602 @@
+[
+  {
+    "id": "M001",
+    "family": "Kopfrechnen",
+    "prompt": "Welchen Wert hat 18 − 3 · (2 + 3)?",
+    "answer": 3
+  },
+  {
+    "id": "M002",
+    "family": "Kopfrechnen",
+    "prompt": "Berechne (−4)² − 3² + 2.",
+    "answer": 9
+  },
+  {
+    "id": "M003",
+    "family": "Kopfrechnen",
+    "prompt": "Wie groß ist die Summe aus einem Drittel von 48 und der Hälfte von 14?",
+    "answer": 23
+  },
+  {
+    "id": "M004",
+    "family": "Kopfrechnen",
+    "prompt": "Welchen Wert hat 6 · 17 − 6 · 12?",
+    "answer": 30
+  },
+  {
+    "id": "M005",
+    "family": "Kopfrechnen",
+    "prompt": "Subtrahiere die Gegenzahl von −13 von der Gegenzahl von 5. Was ergibt sich?",
+    "answer": -18
+  },
+  {
+    "id": "M006",
+    "family": "Kopfrechnen",
+    "prompt": "Um wie viel ist das Quadrat von 12 größer als die Summe aus 39 und 57?",
+    "answer": 48
+  },
+  {
+    "id": "M007",
+    "family": "Kopfrechnen",
+    "prompt": "Verdopple die Differenz zwischen 31 und 19 und teile das Ergebnis durch 3. Was kommt heraus?",
+    "answer": 8
+  },
+  {
+    "id": "M008",
+    "family": "Kopfrechnen",
+    "prompt": "Was ist der Betrag der Summe von −28, 9 und −6?",
+    "answer": 25
+  },
+  {
+    "id": "M009",
+    "family": "Kopfrechnen",
+    "prompt": "Berechne die Summe der sechs ganzen Zahlen von −2 bis einschließlich 3.",
+    "answer": 3
+  },
+  {
+    "id": "M010",
+    "family": "Kopfrechnen",
+    "prompt": "Wie viel ist 99 · 7 + 7?",
+    "answer": 700
+  },
+  {
+    "id": "M011",
+    "family": "Gleichungen",
+    "prompt": "Welche ganze Zahl x erfüllt 4x + 7 = 35?",
+    "answer": 7
+  },
+  {
+    "id": "M012",
+    "family": "Gleichungen",
+    "prompt": "Für welche ganze Zahl x gilt 3(x − 4) = x + 10?",
+    "answer": 11
+  },
+  {
+    "id": "M013",
+    "family": "Gleichungen",
+    "prompt": "Welche ganze Zahl ergibt nach Halbieren und anschließendem Abziehen von 9 genau −4?",
+    "answer": 10
+  },
+  {
+    "id": "M014",
+    "family": "Gleichungen",
+    "prompt": "Für welche ganze Zahl x ist 24 − 5x gleich 39?",
+    "answer": -3
+  },
+  {
+    "id": "M015",
+    "family": "Gleichungen",
+    "prompt": "Drei aufeinanderfolgende ganze Zahlen ergeben zusammen 72. Wie groß ist die kleinste?",
+    "answer": 23
+  },
+  {
+    "id": "M016",
+    "family": "Gleichungen",
+    "prompt": "Zwei positive ganze Zahlen unterscheiden sich um 7. Die größere ist doppelt so groß wie die kleinere. Wie groß ist die größere?",
+    "answer": 14
+  },
+  {
+    "id": "M017",
+    "family": "Gleichungen",
+    "prompt": "Welche positive ganze Zahl ist um 6 größer als ihre Quadratwurzel?",
+    "answer": 9
+  },
+  {
+    "id": "M018",
+    "family": "Gleichungen",
+    "prompt": "Eine zweistellige Zahl hat die Ziffernsumme 9. Ihre Zehnerziffer ist um 3 größer als ihre Einerziffer. Wie lautet die Zahl?",
+    "answer": 63
+  },
+  {
+    "id": "M019",
+    "family": "Gleichungen",
+    "prompt": "Das Produkt zweier aufeinanderfolgender positiver ganzer Zahlen ist 56. Wie groß ist die kleinere?",
+    "answer": 7
+  },
+  {
+    "id": "M020",
+    "family": "Gleichungen",
+    "prompt": "Ein Drittel und ein Sechstel derselben ganzen Zahl ergeben zusammen 13. Wie lautet die Zahl?",
+    "answer": 26
+  },
+  {
+    "id": "M021",
+    "family": "Teilbarkeit",
+    "prompt": "Was ist der größte gemeinsame Teiler von 36 und 60?",
+    "answer": 12
+  },
+  {
+    "id": "M022",
+    "family": "Teilbarkeit",
+    "prompt": "Wie lautet das kleinste gemeinsame Vielfache von 8 und 14?",
+    "answer": 56
+  },
+  {
+    "id": "M023",
+    "family": "Teilbarkeit",
+    "prompt": "Wie viele positive Teiler hat 28?",
+    "answer": 6
+  },
+  {
+    "id": "M024",
+    "family": "Teilbarkeit",
+    "prompt": "Welcher Rest bleibt bei der Division von 137 durch 9?",
+    "answer": 2
+  },
+  {
+    "id": "M025",
+    "family": "Teilbarkeit",
+    "prompt": "Welche kleinste nichtnegative ganze Zahl muss man zu 58 addieren, damit die Summe ein Vielfaches von 7 ist?",
+    "answer": 5
+  },
+  {
+    "id": "M026",
+    "family": "Teilbarkeit",
+    "prompt": "Wie viele durch 4 teilbare Zahlen liegen zwischen 17 und 41, einschließlich der Grenzen?",
+    "answer": 6
+  },
+  {
+    "id": "M027",
+    "family": "Teilbarkeit",
+    "prompt": "Wie groß ist die größte zweistellige Zahl, die durch 13 teilbar ist?",
+    "answer": 91
+  },
+  {
+    "id": "M028",
+    "family": "Teilbarkeit",
+    "prompt": "Welche ganze Zahl zwischen 20 und 30 lässt beim Teilen durch 5 den Rest 2 und beim Teilen durch 3 den Rest 1?",
+    "answer": 22
+  },
+  {
+    "id": "M029",
+    "family": "Teilbarkeit",
+    "prompt": "Wie viele Zahlen von 1 bis 30 sind durch 3 oder durch 5 teilbar, wobei jede Zahl höchstens einmal zählt?",
+    "answer": 14
+  },
+  {
+    "id": "M030",
+    "family": "Teilbarkeit",
+    "prompt": "Was ist die Summe aller positiven Vielfachen von 6 unter 40?",
+    "answer": 126
+  },
+  {
+    "id": "M031",
+    "family": "Zahlenfolgen",
+    "prompt": "Eine Folge beginnt bei 7 und wächst von Glied zu Glied um 4. Wie lautet das achte Glied?",
+    "answer": 35
+  },
+  {
+    "id": "M032",
+    "family": "Zahlenfolgen",
+    "prompt": "Das erste Glied ist 3. Jedes weitere Glied ist das Doppelte seines Vorgängers. Wie groß ist das sechste Glied?",
+    "answer": 96
+  },
+  {
+    "id": "M033",
+    "family": "Zahlenfolgen",
+    "prompt": "In einer Folge steht an Position n die Zahl n² − n. Um wie viel ist das siebte Glied größer als das sechste?",
+    "answer": 12
+  },
+  {
+    "id": "M034",
+    "family": "Zahlenfolgen",
+    "prompt": "Von 40 aus wird abwechselnd 3 abgezogen und 1 addiert, beginnend mit dem Abziehen. Welcher Wert steht nach neun Änderungen da?",
+    "answer": 29
+  },
+  {
+    "id": "M035",
+    "family": "Zahlenfolgen",
+    "prompt": "Die ersten beiden Glieder einer Folge sind 2 und 5. Jedes weitere ist die Summe der beiden davor. Wie lautet das fünfte Glied?",
+    "answer": 19
+  },
+  {
+    "id": "M036",
+    "family": "Zahlenfolgen",
+    "prompt": "Starte bei 10. Addiere im ersten Schritt 2, im zweiten 4, im dritten 6 und im vierten 8. Welcher Wert ist erreicht?",
+    "answer": 30
+  },
+  {
+    "id": "M037",
+    "family": "Zahlenfolgen",
+    "prompt": "Eine Folge fällt pro Glied um 6. Ihr viertes Glied ist 11. Wie groß ist ihr erstes Glied?",
+    "answer": 29
+  },
+  {
+    "id": "M038",
+    "family": "Zahlenfolgen",
+    "prompt": "Die Glieder einer Folge sind der Reihe nach die positiven ungeraden Zahlen, beginnend mit 1. Wie groß ist die Summe der ersten acht Glieder?",
+    "answer": 64
+  },
+  {
+    "id": "M039",
+    "family": "Zahlenfolgen",
+    "prompt": "Bei einer geometrischen Folge ist das zweite Glied 12 und das dritte 36. Mit welcher Zahl wird bei jedem Übergang multipliziert?",
+    "answer": 3
+  },
+  {
+    "id": "M040",
+    "family": "Zahlenfolgen",
+    "prompt": "Die Zahlen 4, 1 und 8 wiederholen sich in dieser Reihenfolge ab Position 1. Welche Zahl steht an Position 23?",
+    "answer": 1
+  },
+  {
+    "id": "M041",
+    "family": "Geometrie",
+    "prompt": "Ein Rechteck hat 34 cm Umfang und ist 6 cm breit. Wie viele Quadratzentimeter beträgt seine Fläche?",
+    "answer": 66
+  },
+  {
+    "id": "M042",
+    "family": "Geometrie",
+    "prompt": "Ein Quadrat hat 81 cm² Fläche. Wie viele Zentimeter beträgt sein Umfang?",
+    "answer": 36
+  },
+  {
+    "id": "M043",
+    "family": "Geometrie",
+    "prompt": "Ein rechtwinkliges Dreieck hat Katheten von 9 cm und 12 cm. Wie viele Zentimeter misst die Hypotenuse?",
+    "answer": 15
+  },
+  {
+    "id": "M044",
+    "family": "Geometrie",
+    "prompt": "Aus einer rechteckigen, 11 cm langen und 8 cm breiten Pappe wird ein Quadrat mit 3 cm Seitenlänge ausgeschnitten. Zwei Seiten des Quadrats liegen an Kanten derselben Pappecke. Wie viele Quadratzentimeter bleiben?",
+    "answer": 79
+  },
+  {
+    "id": "M045",
+    "family": "Geometrie",
+    "prompt": "Ein Quader misst 4 cm mal 3 cm mal 7 cm. Wie viele Quadratzentimeter hat seine Oberfläche?",
+    "answer": 122
+  },
+  {
+    "id": "M046",
+    "family": "Geometrie",
+    "prompt": "Ein rechtwinkliges Trapez hat parallele Seiten von 6 cm und 10 cm. Die Höhe beträgt 4 cm. Wie viele Quadratzentimeter hat es?",
+    "answer": 32
+  },
+  {
+    "id": "M047",
+    "family": "Geometrie",
+    "prompt": "Ein Weg ist auf einer Karte im Maßstab 1 : 2000 genau 7 cm lang. Wie viele Meter ist der Weg in Wirklichkeit lang?",
+    "answer": 140
+  },
+  {
+    "id": "M048",
+    "family": "Geometrie",
+    "prompt": "Ein rechteckiger Boden misst 3 m mal 2 m. Wie viele quadratische Fliesen mit 50 cm Seitenlänge braucht man bei lückenloser Verlegung ohne Fugen und Verschnitt?",
+    "answer": 24
+  },
+  {
+    "id": "M049",
+    "family": "Geometrie",
+    "prompt": "Die Winkel eines Dreiecks messen 43°, 68° und einen unbekannten Wert. Wie viele Grad misst der unbekannte Winkel?",
+    "answer": 69
+  },
+  {
+    "id": "M050",
+    "family": "Geometrie",
+    "prompt": "Zwei Kreise haben Radien von 4 cm und 12 cm. Wie oft passt der Flächeninhalt des kleineren in den des größeren?",
+    "answer": 9
+  },
+  {
+    "id": "M051",
+    "family": "Einkauf",
+    "prompt": "Mira kauft drei Hefte zu je 2 Euro und zwei Stifte zu je 4 Euro. Wie viele Euro bekommt sie von einem Zwanzigeuroschein zurück?",
+    "answer": 6
+  },
+  {
+    "id": "M052",
+    "family": "Einkauf",
+    "prompt": "Ein Händler teilt zwölf Äpfel gleichmäßig auf zwei Tüten auf. Jede Tüte verkauft er für 9 Euro. Wie viele Cent kostet rechnerisch ein Apfel?",
+    "answer": 150
+  },
+  {
+    "id": "M053",
+    "family": "Einkauf",
+    "prompt": "Eine Jacke für 64 Euro wird um ein Viertel reduziert. Wie viele Euro zahlt man einschließlich 5 Euro Versand?",
+    "answer": 53
+  },
+  {
+    "id": "M054",
+    "family": "Einkauf",
+    "prompt": "Bei einer Aktion kosten je drei gleiche Gläser zusammen so viel wie zwei. Ein Glas kostet regulär 4 Euro. Wie viele Euro kosten acht Gläser mit der Aktion?",
+    "answer": 24
+  },
+  {
+    "id": "M055",
+    "family": "Einkauf",
+    "prompt": "Zwei gleich teure Eintrittskarten und eine Gebühr von 3 Euro kosten zusammen 21 Euro. Wie viele Euro kostet eine Karte?",
+    "answer": 9
+  },
+  {
+    "id": "M056",
+    "family": "Einkauf",
+    "prompt": "Ein Marktstand nimmt mit sieben Beuteln zu je 6 Euro insgesamt 42 Euro ein. Der Einkauf kostete 4 Euro je Beutel und die Standgebühr beträgt 5 Euro. Wie viele Euro bleiben übrig?",
+    "answer": 9
+  },
+  {
+    "id": "M057",
+    "family": "Einkauf",
+    "prompt": "Ein leerer Korb wiegt 300 g. Mit Nüssen wiegt er 900 g. Nüsse kosten 3 Euro pro 100 g. Wie viele Euro kosten die Nüsse im Korb?",
+    "answer": 18
+  },
+  {
+    "id": "M058",
+    "family": "Einkauf",
+    "prompt": "Lina hat 31 Euro. Ein Spiel kostet 57 Euro. Sie legt ab morgen täglich 4 Euro zurück. Nach wie vielen Tagen reicht ihr Geld erstmals?",
+    "answer": 7
+  },
+  {
+    "id": "M059",
+    "family": "Einkauf",
+    "prompt": "Für Waren im Wert von 38 Euro und 17 Euro wird ein Gutschein über 12 Euro eingelöst. Danach kommen 4 Euro Liefergebühr hinzu. Wie viele Euro sind zu zahlen?",
+    "answer": 47
+  },
+  {
+    "id": "M060",
+    "family": "Einkauf",
+    "prompt": "Eine Buchhandlung kauft 15 Bücher für insgesamt 90 Euro ein. Sie verkauft 12 davon zu je 9 Euro. Um wie viele Euro liegen die Einnahmen bislang über den gesamten Einkaufskosten?",
+    "answer": 18
+  },
+  {
+    "id": "M061",
+    "family": "Zeit und Dauer",
+    "prompt": "Ein Film startet um 17:48 Uhr und dauert 96 Minuten. Wie viele Minuten nach 19:00 Uhr endet er?",
+    "answer": 24
+  },
+  {
+    "id": "M062",
+    "family": "Zeit und Dauer",
+    "prompt": "Eine Nachtfahrt beginnt um 23:35 Uhr und endet am Folgetag um 00:20 Uhr. Wie viele Minuten dauert sie?",
+    "answer": 45
+  },
+  {
+    "id": "M063",
+    "family": "Zeit und Dauer",
+    "prompt": "Ein Radfahrer fährt 18 km mit konstant 24 km/h und macht danach 7 Minuten Pause. Wie viele Minuten vergehen insgesamt?",
+    "answer": 52
+  },
+  {
+    "id": "M064",
+    "family": "Zeit und Dauer",
+    "prompt": "Eine Uhr geht konstant 8 Minuten vor. Sie zeigt 14:03 Uhr. Wie viele Minuten sind es tatsächlich noch bis 14:30 Uhr?",
+    "answer": 35
+  },
+  {
+    "id": "M065",
+    "family": "Zeit und Dauer",
+    "prompt": "Ein Bus fährt um 8:05 Uhr erstmals ab, danach alle 12 Minuten. Wie viele Abfahrten gibt es bis 9:05 Uhr einschließlich beider Grenzen?",
+    "answer": 6
+  },
+  {
+    "id": "M066",
+    "family": "Zeit und Dauer",
+    "prompt": "Eine Unterrichtsstunde dauert 45 Minuten. Nach der ersten und nach der zweiten gibt es je 10 Minuten Pause. Wie viele Minuten vergehen vom Beginn der ersten bis zum Ende der dritten Stunde?",
+    "answer": 155
+  },
+  {
+    "id": "M067",
+    "family": "Zeit und Dauer",
+    "prompt": "Zwei Geräte starten gleichzeitig. Das erste meldet sich alle 9 Minuten, das zweite alle 12 Minuten. Die erste Meldung erfolgt jeweils nach einem vollen Intervall. Nach wie vielen Minuten melden sie sich erstmals gleichzeitig?",
+    "answer": 36
+  },
+  {
+    "id": "M068",
+    "family": "Zeit und Dauer",
+    "prompt": "Ein Kuchen muss 38 Minuten backen und anschließend 17 Minuten auskühlen. Um 16:20 Uhr soll er fertig sein. Wie viele Minuten vor 16:00 Uhr muss er in den Ofen?",
+    "answer": 35
+  },
+  {
+    "id": "M069",
+    "family": "Zeit und Dauer",
+    "prompt": "Eine Maschine füllt alle 15 Sekunden eine Flasche, die erste nach genau 15 Sekunden. Wie viele Flaschen sind nach 4 Minuten und 10 Sekunden vollständig gefüllt?",
+    "answer": 16
+  },
+  {
+    "id": "M070",
+    "family": "Zeit und Dauer",
+    "prompt": "Heute ist Montag. Ein Termin ist in genau 45 Tagen. Wenn Montag die Nummer 1 hat und Sonntag die Nummer 7, welche Nummer hat der Wochentag des Termins?",
+    "answer": 4
+  },
+  {
+    "id": "M071",
+    "family": "Kombinatorik",
+    "prompt": "Es gibt 4 T-Shirts und 3 Hosen. Genau ein T-Shirt passt zu keiner Hose. Wie viele tragbare Kombinationen aus einem T-Shirt und einer Hose bleiben, wenn alle übrigen Paare passen?",
+    "answer": 9
+  },
+  {
+    "id": "M072",
+    "family": "Kombinatorik",
+    "prompt": "Sechs Personen geben einander jeweils genau einmal die Hand. Wie viele Händedrücke sind das?",
+    "answer": 15
+  },
+  {
+    "id": "M073",
+    "family": "Kombinatorik",
+    "prompt": "Die drei Buchstaben A, B und C sollen in eine Reihe gelegt werden, jeder genau einmal. Wie viele Reihenfolgen enden nicht mit C?",
+    "answer": 4
+  },
+  {
+    "id": "M074",
+    "family": "Kombinatorik",
+    "prompt": "In einem Gitter gehst du vom Start bis zum Ziel genau zwei Schritte nach rechts und einen nach oben. Wie viele verschiedene Schrittfolgen sind möglich?",
+    "answer": 3
+  },
+  {
+    "id": "M075",
+    "family": "Kombinatorik",
+    "prompt": "Zwei unterscheidbare sechsseitige Würfel zeigen Zahlen von 1 bis 6. Wie viele geordnete Augenpaare haben die Summe 9?",
+    "answer": 4
+  },
+  {
+    "id": "M076",
+    "family": "Kombinatorik",
+    "prompt": "Auf einem Tisch liegen 5 Karten, jede mit einer anderen Farbe. Wie viele Möglichkeiten gibt es, eine Karte zu behalten und eine andere zu verschenken?",
+    "answer": 20
+  },
+  {
+    "id": "M077",
+    "family": "Kombinatorik",
+    "prompt": "Ein Regal hat vier voneinander unterscheidbare Plätze. Genau zwei sollen mit identischen Kisten belegt werden. Wie viele Platzbelegungen sind möglich?",
+    "answer": 6
+  },
+  {
+    "id": "M078",
+    "family": "Kombinatorik",
+    "prompt": "Ein dreistelliger Zifferncode verwendet nur 0 und 1 und darf mit 0 beginnen. Wie viele Codes enthalten mindestens eine 1?",
+    "answer": 7
+  },
+  {
+    "id": "M079",
+    "family": "Kombinatorik",
+    "prompt": "Vier Personen sitzen an einem runden Tisch. Sitzordnungen, die durch gemeinsames Weiterrücken um gleich viele Plätze ineinander übergehen, zählen als gleich; Spiegelungen werden nicht gleichgesetzt. Wie viele Sitzordnungen gibt es?",
+    "answer": 6
+  },
+  {
+    "id": "M080",
+    "family": "Kombinatorik",
+    "prompt": "Eine Speisekarte bietet 3 Suppen, 4 Hauptgerichte und 2 Desserts. Ein Menü besteht aus einem Hauptgericht und genau einem der beiden Typen Suppe oder Dessert. Wie viele Menüs sind möglich?",
+    "answer": 20
+  },
+  {
+    "id": "M081",
+    "family": "Anteile und Verhältnisse",
+    "prompt": "Von 80 Sitzen sind 35 Prozent belegt. Wie viele Sitze sind frei?",
+    "answer": 52
+  },
+  {
+    "id": "M082",
+    "family": "Anteile und Verhältnisse",
+    "prompt": "In einer Gruppe sind 18 von 24 Kindern mit dem Fahrrad gekommen. Wie viel Prozent sind das?",
+    "answer": 75
+  },
+  {
+    "id": "M083",
+    "family": "Anteile und Verhältnisse",
+    "prompt": "Ein Fass ist zu drei Fünfteln gefüllt und enthält 42 Liter. Wie viele Liter fehlen bis zur vollen Füllung?",
+    "answer": 28
+  },
+  {
+    "id": "M084",
+    "family": "Anteile und Verhältnisse",
+    "prompt": "Für 4 Portionen braucht man 300 g Reis. Wie viele Gramm braucht man bei unverändertem Rezept für 10 Portionen?",
+    "answer": 750
+  },
+  {
+    "id": "M085",
+    "family": "Anteile und Verhältnisse",
+    "prompt": "Zu einem Saft werden Wasser und Sirup im Verhältnis 5 : 2 nach Volumen gemischt. Der Saft umfasst insgesamt 350 ml. Wie viele Milliliter davon sind Sirup?",
+    "answer": 100
+  },
+  {
+    "id": "M086",
+    "family": "Anteile und Verhältnisse",
+    "prompt": "Eine Menge von 120 kg wird zuerst um 10 Prozent verringert und danach um ein Drittel des neuen Gewichts erhöht. Wie viele Kilogramm wiegt sie dann?",
+    "answer": 144
+  },
+  {
+    "id": "M087",
+    "family": "Anteile und Verhältnisse",
+    "prompt": "Von 48 Sammelkarten verschenkt Ada ein Viertel. Danach tauscht sie ein Drittel der verbliebenen Karten gegen Murmeln. Wie viele Karten behält sie?",
+    "answer": 24
+  },
+  {
+    "id": "M088",
+    "family": "Anteile und Verhältnisse",
+    "prompt": "Ein Teig wiegt nach dem Backen 80 Prozent seines ursprünglichen Gewichts, das 750 g betrug. Wie viele Gramm hat er verloren?",
+    "answer": 150
+  },
+  {
+    "id": "M089",
+    "family": "Anteile und Verhältnisse",
+    "prompt": "Ein Wassertank fasst nach einem Umbau 96 Liter mehr als vorher. Das ist eine Zunahme um 20 Prozent. Wie viele Liter fasst es jetzt?",
+    "answer": 576
+  },
+  {
+    "id": "M090",
+    "family": "Anteile und Verhältnisse",
+    "prompt": "Eine Mischung aus Nüssen und Rosinen wiegt insgesamt 90 g. Davon sind 30 g Rosinen. Wie viele Gramm Rosinen muss man hinzugeben, damit beide Zutaten gleich schwer sind?",
+    "answer": 30
+  },
+  {
+    "id": "M091",
+    "family": "Daten und Mittelwerte",
+    "prompt": "Vier Messwerte lauten 4, 10, 7 und 15. Wie groß ist ihr arithmetisches Mittel?",
+    "answer": 9
+  },
+  {
+    "id": "M092",
+    "family": "Daten und Mittelwerte",
+    "prompt": "Fünf Zahlen haben das arithmetische Mittel 12. Vier davon lauten 9, 14, 13 und 11. Wie lautet die fünfte?",
+    "answer": 13
+  },
+  {
+    "id": "M093",
+    "family": "Daten und Mittelwerte",
+    "prompt": "Wie groß ist der Median der Werte 8, 2, 11, 17, 4?",
+    "answer": 8
+  },
+  {
+    "id": "M094",
+    "family": "Daten und Mittelwerte",
+    "prompt": "Bei den Werten 3, 7, 12 und 18 ist die Spannweite die Differenz aus größtem und kleinstem Wert. Wie groß ist sie, wenn der größte Wert gestrichen wird?",
+    "answer": 9
+  },
+  {
+    "id": "M095",
+    "family": "Daten und Mittelwerte",
+    "prompt": "In Klasse A erreichen 10 Kinder im Mittel 8 Punkte, in Klasse B erreichen 5 Kinder im Mittel 14 Punkte. Wie viele Punkte beträgt das gemeinsame Mittel?",
+    "answer": 10
+  },
+  {
+    "id": "M096",
+    "family": "Daten und Mittelwerte",
+    "prompt": "In einer Liste aus 5, 7, 7, 8, 5, 7 und 5 wird eine 7 durch eine 8 ersetzt. Welche Zahl kommt jetzt am häufigsten vor?",
+    "answer": 5
+  },
+  {
+    "id": "M097",
+    "family": "Daten und Mittelwerte",
+    "prompt": "Sechs Höhenwerte liegen sortiert vor: 2, 3, 6, 10, 13, 18. Wie groß ist ihr Median, also der Mittelwert der beiden mittleren Werte?",
+    "answer": 8
+  },
+  {
+    "id": "M098",
+    "family": "Daten und Mittelwerte",
+    "prompt": "Das arithmetische Mittel von 18, 22 und 26 steigt durch einen vierten Wert auf 25. Wie lautet der vierte Wert?",
+    "answer": 34
+  },
+  {
+    "id": "M099",
+    "family": "Daten und Mittelwerte",
+    "prompt": "Bei einer Abstimmung erhielten drei Vorschläge 8, 13 und 19 Stimmen. Wie viele Stimmen bekam der beliebteste Vorschlag weniger als die beiden anderen zusammen?",
+    "answer": 2
+  },
+  {
+    "id": "M100",
+    "family": "Daten und Mittelwerte",
+    "prompt": "In einer Rangliste erhalten Platz 1 bis 4 der Reihe nach 10, 7, 4 und 1 Punkt. Um wie viele Punkte verbessert sich jemand, der von Platz 4 auf Platz 2 steigt?",
+    "answer": 6
+  }
+]

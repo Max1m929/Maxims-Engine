@@ -1,0 +1,602 @@
+[
+  {
+    "id": "L001",
+    "family": "Reihenfolge",
+    "prompt": "Auf einer Meldeliste stehen 9 Personen. Ada steht auf Platz 2, Ben drei Plätze hinter Ada. Cem steht zwei Plätze vor Ben. Auf welchem Platz steht Cem?",
+    "answer": 3
+  },
+  {
+    "id": "L002",
+    "family": "Mengen",
+    "prompt": "In einer Gruppe mit 18 Kindern spielen 11 Schach, 9 spielen Go und 4 spielen beides. Wie viele spielen keines der beiden Spiele?",
+    "answer": 2
+  },
+  {
+    "id": "L003",
+    "family": "Verteilung",
+    "prompt": "Zwei Körbe enthalten zusammen 22 Äpfel. Der große Korb enthält 6 Äpfel mehr als der kleine. Wie viele Äpfel liegen im kleinen Korb?",
+    "answer": 8
+  },
+  {
+    "id": "L004",
+    "family": "Zahlenbedingungen",
+    "prompt": "Die Ziffernsumme einer zweistelligen Zahl ist 9. Ihre Zehnerziffer ist um 3 größer als ihre Einerziffer. Wie lautet die Zahl?",
+    "answer": 63
+  },
+  {
+    "id": "L005",
+    "family": "Kombinatorik",
+    "prompt": "Ein Stempelcode hat zwei Stellen. An jeder Stelle steht einer der Buchstaben A, B, C oder D. Beide Buchstaben müssen verschieden sein. Wie viele Codes gibt es?",
+    "answer": 12
+  },
+  {
+    "id": "L006",
+    "family": "Zeitlogik",
+    "prompt": "Zwei Lampen blinken jetzt gleichzeitig. Die eine blinkt danach alle 6 Sekunden, die andere alle 8 Sekunden. Nach wie vielen Sekunden blinken sie erstmals wieder gleichzeitig?",
+    "answer": 24
+  },
+  {
+    "id": "L007",
+    "family": "Wege",
+    "prompt": "Auf einem Gitternetz geht Nika vom Start 2 Schritte nach Osten und 1 nach Norden, in beliebiger Reihenfolge. Wie viele verschiedene Schrittfolgen führen so zum Ziel?",
+    "answer": 3
+  },
+  {
+    "id": "L008",
+    "family": "Aussagenlogik",
+    "prompt": "Eine Kiste hat eine Nummer von 1 bis 5. Von diesen beiden Aussagen stimmt genau eine: „Die Nummer ist gerade.“ und „Die Nummer ist größer als 3.“ Die Nummer ist außerdem ungerade. Wie lautet sie?",
+    "answer": 5
+  },
+  {
+    "id": "L009",
+    "family": "Zustände",
+    "prompt": "Fünf Lampen sind anfangs aus. Zuerst wird der Zustand der Lampen 1, 2 und 3 umgekehrt. Danach wird der Zustand von 2 und 4 umgekehrt. Wie viele Lampen leuchten jetzt?",
+    "answer": 3
+  },
+  {
+    "id": "L010",
+    "family": "Optimierung",
+    "prompt": "Genau 18 Kerzen werden in volle Schachteln zu 2 oder 6 Stück gepackt. Was ist die kleinste mögliche Zahl von Schachteln?",
+    "answer": 3
+  },
+  {
+    "id": "L011",
+    "family": "Reihenfolge",
+    "prompt": "Drei Lesungen finden nacheinander statt: Krimi, Märchen und Gedicht. Das Gedicht kommt nach den beiden anderen. An welcher Stelle kommt das Gedicht?",
+    "answer": 3
+  },
+  {
+    "id": "L012",
+    "family": "Mengen",
+    "prompt": "In einem Kurs lesen 6 Personen Zeitung, 5 hören Radio und 4 schauen Nachrichten. Genau eine Person nutzt alle drei Angebote. Außer dieser Person nutzt niemand mehr als eines. Wie viele nutzen mindestens ein Angebot?",
+    "answer": 13
+  },
+  {
+    "id": "L013",
+    "family": "Verteilung",
+    "prompt": "Ria gibt Noa zwei Marken. Danach gibt Noa Kim drei Marken. Am Ende hat Noa 7 Marken. Wie viele hatte Noa anfangs?",
+    "answer": 8
+  },
+  {
+    "id": "L014",
+    "family": "Zahlenbedingungen",
+    "prompt": "In einer Schachtel liegen 20 bis 29 Knöpfe. Beim Aufteilen in Vierergruppen bleibt genau einer übrig. Beim Aufteilen in Dreiergruppen bleibt ebenfalls einer übrig. Wie viele Knöpfe sind es?",
+    "answer": 25
+  },
+  {
+    "id": "L015",
+    "family": "Kombinatorik",
+    "prompt": "Aus vier Geigen und drei Bratschen werden zwei Instrumente gewählt: eine Geige und eine Bratsche. Alle Instrumente sind unterscheidbar. Wie viele Paare gibt es?",
+    "answer": 12
+  },
+  {
+    "id": "L016",
+    "family": "Zeitlogik",
+    "prompt": "Der Backofen wird um 9:48 Uhr eingeschaltet und nach 17 Minuten ausgeschaltet. Welche Minute zeigt die Uhr beim Ausschalten?",
+    "answer": 5
+  },
+  {
+    "id": "L017",
+    "family": "Wege",
+    "prompt": "Lea blickt nach Norden, geht 3 Schritte geradeaus und dreht sich um 90 Grad nach rechts. Dann geht sie 2 Schritte geradeaus. Wie viele Schritte braucht sie auf einem kürzesten Rückweg, wenn sie nur in den vier Haupthimmelsrichtungen gehen darf?",
+    "answer": 5
+  },
+  {
+    "id": "L018",
+    "family": "Aussagenlogik",
+    "prompt": "Drei Schalter sind entweder an oder aus. Schalter 1 ist an. Schalter 2 hat denselben Zustand wie Schalter 1. Schalter 3 hat den entgegengesetzten Zustand zu Schalter 2. Wie viele Schalter sind an?",
+    "answer": 2
+  },
+  {
+    "id": "L019",
+    "family": "Zustände",
+    "prompt": "Ein Stapel Karten zeigt von oben nach unten die Zahlen 4, 9, 6. Die oberste Karte wird entfernt, danach wird eine Karte mit der Zahl 3 oben aufgelegt. Welche Zahl steht jetzt auf der zweiten Karte von oben?",
+    "answer": 9
+  },
+  {
+    "id": "L020",
+    "family": "Optimierung",
+    "prompt": "Vier Säcke wiegen 1, 2, 3 und 4 kg. Auf einer Waage dürfen pro Wägung höchstens zwei Säcke zusammen und insgesamt höchstens 5 kg liegen. Wie viele Wägungen braucht man mindestens, damit jeder Sack genau einmal gewogen wird?",
+    "answer": 2
+  },
+  {
+    "id": "L021",
+    "family": "Reihenfolge",
+    "prompt": "Ein Archiv hat 12 von oben nach unten nummerierte Fächer. Die rote Mappe liegt in Fach 9, die graue vier Fächer höher. Die grüne liegt drei Fächer tiefer als die graue. In welchem Fach liegt die grüne Mappe?",
+    "answer": 8
+  },
+  {
+    "id": "L022",
+    "family": "Mengen",
+    "prompt": "Von 24 Balkonen haben 13 einen Blumenkasten und 12 einen Sonnenschirm. Drei haben weder Blumenkasten noch Sonnenschirm. Wie viele haben beides?",
+    "answer": 4
+  },
+  {
+    "id": "L023",
+    "family": "Verteilung",
+    "prompt": "Zwei Chöre haben zusammen 27 Mitglieder, ohne Überschneidung. Der Jugendchor hat doppelt so viele Mitglieder wie der Kinderchor. Wie viele Mitglieder hat der Jugendchor?",
+    "answer": 18
+  },
+  {
+    "id": "L024",
+    "family": "Zahlenbedingungen",
+    "prompt": "Eine zweistellige Hausnummer hat die Ziffernsumme 11. Die Einerziffer ist um 5 größer als die Zehnerziffer. Wie lautet die Hausnummer?",
+    "answer": 38
+  },
+  {
+    "id": "L025",
+    "family": "Kombinatorik",
+    "prompt": "Eine Fahne hat oben Rot, Weiß oder Blau und unten Rot, Weiß, Blau oder Grün. Die beiden Streifen müssen unterschiedliche Farben haben. Wie viele Fahnen sind möglich?",
+    "answer": 9
+  },
+  {
+    "id": "L026",
+    "family": "Zeitlogik",
+    "prompt": "Ab Minute 0 ertönt alle 4 Minuten ein kurzer Gong, auch in Minute 0. Ein zweiter Gong ertönt erstmals in Minute 2 und dann alle 6 Minuten. In welcher Minute ertönen beide erstmals zusammen?",
+    "answer": 8
+  },
+  {
+    "id": "L027",
+    "family": "Wege",
+    "prompt": "Ein Roboter geht auf einem Gitter vom Start (0,0) zum Ziel (2,2), je Schritt erhöht er genau eine Koordinate um 1. Er muss durch (1,1). Wie viele Wege sind möglich?",
+    "answer": 4
+  },
+  {
+    "id": "L028",
+    "family": "Aussagenlogik",
+    "prompt": "Gesucht ist eine ganze Zahl von 1 bis 6. Genau zwei Aussagen stimmen: Die Zahl ist gerade. Sie ist größer als 4. Sie ist gleich 3. Wie lautet die Zahl?",
+    "answer": 6
+  },
+  {
+    "id": "L029",
+    "family": "Zustände",
+    "prompt": "Sechs Karten liegen mit der Bildseite nach unten. Zuerst werden die Karten 2 bis 5 umgedreht, dann die Karten 4 bis 6. Wie viele Bildseiten sind jetzt sichtbar?",
+    "answer": 3
+  },
+  {
+    "id": "L030",
+    "family": "Optimierung",
+    "prompt": "Genau 21 Bälle werden in volle Beutel zu 3 oder 6 Stück gepackt. Höchstens zwei große Beutel dürfen verwendet werden. Was ist die kleinste mögliche Zahl von Beuteln?",
+    "answer": 5
+  },
+  {
+    "id": "L031",
+    "family": "Reihenfolge",
+    "prompt": "Vier Lampen werden nacheinander geprüft. Blau kommt vor Rot, Grün vor Blau und Gelb nach Rot. Grün ist also die wievielte geprüfte Lampe?",
+    "answer": 1
+  },
+  {
+    "id": "L032",
+    "family": "Mengen",
+    "prompt": "Eine Kiste enthält Marken mit Kreis, Stern und Welle. Sieben Marken zeigen einen Kreis, sechs einen Stern, fünf eine Welle. Je zwei Marken zeigen Kreis und Stern, Kreis und Welle bzw. Stern und Welle; jeweils mitgezählt ist dieselbe Marke, die alle drei zeigt. Wie viele Marken zeigen genau zwei Symbole?",
+    "answer": 3
+  },
+  {
+    "id": "L033",
+    "family": "Verteilung",
+    "prompt": "Die Kisten A und C enthalten anfangs gleich viele Bälle. A gibt B vier Bälle, dann gibt C der Kiste A zwei Bälle. Jetzt liegen 9 Bälle in A. Wie viele liegen jetzt in C?",
+    "answer": 9
+  },
+  {
+    "id": "L034",
+    "family": "Zahlenbedingungen",
+    "prompt": "Ein Paket enthält 31 bis 47 Stifte. In Fünferbündeln bleiben zwei übrig, in Dreierbündeln keiner. Wie viele Stifte enthält das Paket?",
+    "answer": 42
+  },
+  {
+    "id": "L035",
+    "family": "Kombinatorik",
+    "prompt": "Aus fünf verschiedenen grünen und drei verschiedenen blauen Steinen werden zwei gleichfarbige Steine gewählt. Die Reihenfolge spielt keine Rolle. Wie viele Paare gibt es?",
+    "answer": 13
+  },
+  {
+    "id": "L036",
+    "family": "Zeitlogik",
+    "prompt": "Ein Vortrag soll um 14:55 Uhr beginnen. Er beginnt 12 Minuten später und dauert 22 Minuten. Welche Minute zeigt die Uhr am Ende?",
+    "answer": 29
+  },
+  {
+    "id": "L037",
+    "family": "Wege",
+    "prompt": "Ein Wagen steht mit der Front nach Osten. Er fährt 4 Felder geradeaus, dreht sich um 90 Grad nach links, fährt 2 Felder und dreht sich nochmals um 90 Grad nach links. Dann fährt er 1 Feld. Wie viele Gitterkanten ist er auf kürzestem Weg vom Start entfernt?",
+    "answer": 5
+  },
+  {
+    "id": "L038",
+    "family": "Aussagenlogik",
+    "prompt": "Drei nummerierte Kisten stehen im Regal. Genau eine enthält einen Ball. Kiste 1 und Kiste 2 sind entweder beide leer oder beide befüllt. Welche Nummer hat die Kiste mit dem Ball?",
+    "answer": 3
+  },
+  {
+    "id": "L039",
+    "family": "Zustände",
+    "prompt": "In einer Warteschlange stehen von vorn die Ticketnummern 7, 2, 5, 8. Die Person ganz vorn geht ans Ende, dann verlässt die nun vorderste Person die Schlange. Welche Ticketnummer steht jetzt an zweiter Stelle?",
+    "answer": 8
+  },
+  {
+    "id": "L040",
+    "family": "Optimierung",
+    "prompt": "Pakete von 2, 3, 4, 5 und 7 kg werden zum Lager geschoben. Ein Wagen nimmt höchstens zwei Pakete und zusammen höchstens 8 kg mit. Wie viele Fahrten sind mindestens nötig, wenn jedes Paket vollständig transportiert wird?",
+    "answer": 3
+  },
+  {
+    "id": "L041",
+    "family": "Reihenfolge",
+    "prompt": "In einer Reihe mit 8 Plätzen steht die Laterne auf Platz 7. Der Krug steht drei Plätze davor, die Schale einen Platz hinter dem Krug und das Glas drei vor der Schale. Auf welchem Platz steht das Glas?",
+    "answer": 2
+  },
+  {
+    "id": "L042",
+    "family": "Mengen",
+    "prompt": "Von 17 Fundstücken tragen 8 ein Datum und 10 eine Ortsangabe. Vier Fundstücke haben beides. Wie viele tragen genau eine der beiden Angaben?",
+    "answer": 10
+  },
+  {
+    "id": "L043",
+    "family": "Verteilung",
+    "prompt": "Zwei Rollen enthalten zusammen 30 Meter Band. Auf der roten Rolle sind drei Meter weniger als doppelt so viel Band wie auf der blauen. Wie viele Meter sind auf der blauen Rolle?",
+    "answer": 11
+  },
+  {
+    "id": "L044",
+    "family": "Zahlenbedingungen",
+    "prompt": "Vertauscht man die Ziffern einer zweistelligen Zahl, sinkt ihr Zahlenwert um 27. Die Ziffernsumme ist 13. Wie lautet die ursprüngliche Zahl?",
+    "answer": 85
+  },
+  {
+    "id": "L045",
+    "family": "Kombinatorik",
+    "prompt": "Ein dreistelliger Buchstabencode wird aus A, B, C und D gebildet. Er endet mit D und kein Buchstabe kommt zweimal vor. Wie viele Codes sind möglich?",
+    "answer": 6
+  },
+  {
+    "id": "L046",
+    "family": "Zeitlogik",
+    "prompt": "Zwei Pumpen starten regelmäßig. P startet erstmals in Minute 3 und danach alle 5 Minuten. Q startet erstmals in Minute 6 und danach alle 4 Minuten. In welcher Minute starten sie erstmals gemeinsam?",
+    "answer": 18
+  },
+  {
+    "id": "L047",
+    "family": "Wege",
+    "prompt": "In einem Gitter führt der Weg von (0,0) nach (3,1). Pro Schritt steigt genau eine Koordinate um 1. Der Punkt (1,0) ist gesperrt. Wie viele Wege sind möglich?",
+    "answer": 1
+  },
+  {
+    "id": "L048",
+    "family": "Aussagenlogik",
+    "prompt": "Eine Marke trägt eine Zahl von 4 bis 8. Genau drei Aussagen stimmen: Die Zahl ist größer als 4. Sie ist kleiner als 7. Sie ist ungerade. Sie ist durch 3 teilbar. Außerdem ist die Zahl nicht 5. Wie lautet sie?",
+    "answer": 6
+  },
+  {
+    "id": "L049",
+    "family": "Zustände",
+    "prompt": "Von sieben nummerierten Lampen ist nur Nummer 5 an. Zuerst werden die geraden Nummern umgeschaltet, dann alle durch 3 teilbaren Nummern. Umschalten kehrt den Zustand um. Wie viele Lampen sind danach aus?",
+    "answer": 3
+  },
+  {
+    "id": "L050",
+    "family": "Optimierung",
+    "prompt": "Genau 23 Gläser müssen in volle Kartons zu 3 oder 5 Gläsern. Wie wenige Kartons braucht man mindestens?",
+    "answer": 5
+  },
+  {
+    "id": "L051",
+    "family": "Reihenfolge",
+    "prompt": "Fünf Laufzeiten sind verschieden. Lio war schneller als Ron und Mei. Ava war schneller als Lio. Ute war langsamer als Mei. Welchen Rang hat Lio, wenn Rang 1 die schnellste Zeit ist?",
+    "answer": 2
+  },
+  {
+    "id": "L052",
+    "family": "Mengen",
+    "prompt": "In der Bibliothek wurden 8 Bücher mit Karte, 7 mit Foto und 6 mit Register gefunden. 3 haben Karte und Foto, 2 Karte und Register und 2 Foto und Register. In jedem dieser Paarwerte ist das eine Buch mit allen drei Merkmalen enthalten. Wie viele haben genau eines der Merkmale?",
+    "answer": 10
+  },
+  {
+    "id": "L053",
+    "family": "Verteilung",
+    "prompt": "Mila und Suri haben anfangs gleich viele Perlen. Mila gibt Taro drei, Taro gibt Suri fünf und Suri gibt Mila eine. Suri hat danach 13 Perlen. Wie viele Perlen hat Mila danach?",
+    "answer": 7
+  },
+  {
+    "id": "L054",
+    "family": "Zahlenbedingungen",
+    "prompt": "Zwischen 13 und 30 Gäste sind da, einschließlich der Grenzen. In Sechsergruppen bleiben vier Gäste übrig; in Vierergruppen bleiben zwei übrig. Wie viele sind da?",
+    "answer": 22
+  },
+  {
+    "id": "L055",
+    "family": "Kombinatorik",
+    "prompt": "Aus vier Gedichten und drei Liedern werden zwei Beiträge gewählt, darunter mindestens ein Lied. Die Reihenfolge spielt keine Rolle. Wie viele Paare gibt es?",
+    "answer": 15
+  },
+  {
+    "id": "L056",
+    "family": "Zeitlogik",
+    "prompt": "Beim Schichtwechsel um 0:08 Uhr wird ein Tor geschlossen. Die Kontrolle endete 19 Minuten vorher. Welche Stunde zeigte die 24-Stunden-Uhr am Ende der Kontrolle?",
+    "answer": 23
+  },
+  {
+    "id": "L057",
+    "family": "Wege",
+    "prompt": "Ein Wanderer blickt nach Süden. Er geht 5 Schritte geradeaus, biegt rechts ab, geht 2 Schritte, biegt rechts ab und geht noch 3 Schritte. Wie viele Schritte sind es auf kürzestem Rückweg ohne Diagonalen?",
+    "answer": 4
+  },
+  {
+    "id": "L058",
+    "family": "Aussagenlogik",
+    "prompt": "Vier Fenster sind entweder offen oder geschlossen. Das erste ist geschlossen. Das zweite und das dritte sind im selben Zustand, das vierte im entgegengesetzten Zustand zum dritten. Genau ein Fenster ist offen. Welche Nummer hat es?",
+    "answer": 4
+  },
+  {
+    "id": "L059",
+    "family": "Zustände",
+    "prompt": "In einer Ablage liegen von links die Marken 3, 8, 1, 5. Die rechte Marke wird entfernt; links kommt die Marke 9 dazu. Anschließend wird die Reihenfolge aller Marken umgedreht. Welche Nummer steht jetzt ganz rechts?",
+    "answer": 9
+  },
+  {
+    "id": "L060",
+    "family": "Optimierung",
+    "prompt": "An der Kasse müssen Gutscheine im Wert von 1, 2, 4, 4 und 6 Euro in Umschläge gesteckt werden. Ein Umschlag fasst höchstens zwei Gutscheine mit zusammen höchstens 7 Euro. Wie viele Umschläge braucht man mindestens?",
+    "answer": 3
+  },
+  {
+    "id": "L061",
+    "family": "Reihenfolge",
+    "prompt": "Die Seiten eines Albums sind von 1 bis 14 nummeriert. Das Stadtbild steht auf Seite 10. Das Porträt steht fünf Seiten früher; der Berg zwei Seiten nach dem Porträt, der Fluss vier Seiten nach dem Berg. Auf welcher Seite steht der Fluss?",
+    "answer": 11
+  },
+  {
+    "id": "L062",
+    "family": "Mengen",
+    "prompt": "Von 21 Teams haben 14 ein Logo und 13 einen Namen. Zwei haben keines von beidem. Wie viele Teams haben ein Logo, aber keinen Namen?",
+    "answer": 6
+  },
+  {
+    "id": "L063",
+    "family": "Verteilung",
+    "prompt": "Jona und Eda haben zusammen 38 Murmeln. Eda hat zwei mehr als das Dreifache von Jonas Anzahl. Wie viele Murmeln hat Eda?",
+    "answer": 29
+  },
+  {
+    "id": "L064",
+    "family": "Zahlenbedingungen",
+    "prompt": "Ein zweistelliger Zählerstand hat die Ziffernsumme 8. Durch Vertauschen der Ziffern würde der Stand um 18 steigen. Wie lautet der ursprüngliche Zählerstand?",
+    "answer": 35
+  },
+  {
+    "id": "L065",
+    "family": "Kombinatorik",
+    "prompt": "Ein Signal besteht aus drei verschiedenen Tönen, ausgewählt aus A, B, C, D und E. Am Anfang ist nur A oder B erlaubt, in der Mitte jeder der fünf Töne und am Ende nur D oder E. Wie viele Signale gibt es?",
+    "answer": 12
+  },
+  {
+    "id": "L066",
+    "family": "Zeitlogik",
+    "prompt": "Der erste Wassersprüher startet in Minute 8 und danach alle 6 Minuten. Der zweite startet in Minute 3 und danach alle 5 Minuten. In welcher Minute starten sie zum ersten Mal gleichzeitig?",
+    "answer": 8
+  },
+  {
+    "id": "L067",
+    "family": "Wege",
+    "prompt": "Ein Putzroboter startet bei (0,0) und muss zu (3,2). Jeder Schritt erhöht genau eine Koordinate um 1. Der Roboter muss über seine Ladestation bei (2,1) fahren. Wie viele Schrittfolgen sind möglich?",
+    "answer": 6
+  },
+  {
+    "id": "L068",
+    "family": "Aussagenlogik",
+    "prompt": "Der gesuchte Code ist eine ganze Zahl von 2 bis 9. Genau eine Aussage stimmt: Der Code ist kleiner als 7. Er ist größer als 3. Er ist gerade. Welche Zahl ist es, wenn sie zudem nicht 3 und nicht 9 ist?",
+    "answer": 7
+  },
+  {
+    "id": "L069",
+    "family": "Zustände",
+    "prompt": "Acht Türen sind geschlossen. Ein Schalter kehrt den Zustand jeder betroffenen Tür um. Zuerst werden die Türen 1 bis 5 umgeschaltet, dann die Türen 3 bis 7, zuletzt die Türen 5 bis 8. Wie viele Türen sind offen?",
+    "answer": 4
+  },
+  {
+    "id": "L070",
+    "family": "Optimierung",
+    "prompt": "Ein Gartenweg von 30 Metern wird ohne Lücken mit geraden Elementen von 4 oder 6 Metern ausgelegt. Es stehen drei kurze Elemente zur Verfügung und genügend lange. Wie viele Elemente sind höchstens möglich?",
+    "answer": 6
+  },
+  {
+    "id": "L071",
+    "family": "Reihenfolge",
+    "prompt": "Fünf Bilder hängen nebeneinander. Der Turm hängt links vom Park und vom Boot. Der Markt hängt links vom Turm. Die Brücke hängt rechts vom Markt, aber links vom Turm. Welchen Platz hat der Turm von links gezählt?",
+    "answer": 3
+  },
+  {
+    "id": "L072",
+    "family": "Mengen",
+    "prompt": "Im Ferienlager sind 7 Kinder im Chor, 6 im Theater und 6 beim Tanzen. Chor und Theater teilen sich 3 Kinder, Chor und Tanzen 3, Theater und Tanzen 2. Zwei Kinder sind in allen drei Gruppen und stecken in allen Paarzahlen. Wie viele Kinder sind in mindestens einer Gruppe?",
+    "answer": 13
+  },
+  {
+    "id": "L073",
+    "family": "Verteilung",
+    "prompt": "Im roten und im blauen Fach liegen anfangs gleich viele Umschläge. Vier wandern von Rot nach Blau, dann sechs von Blau nach Gelb und zwei von Gelb nach Rot. Am Ende liegen in Rot 10 Umschläge. Wie viele liegen dann in Blau?",
+    "answer": 10
+  },
+  {
+    "id": "L074",
+    "family": "Zahlenbedingungen",
+    "prompt": "Von einem Stapel mit 40 bis 60 Karten werden zuerst 3 weggenommen. Der Rest passt genau in Siebenergruppen. Der ursprüngliche Stapel ließ sich ohne Rest in Fünfergruppen teilen. Wie viele Karten waren es anfangs?",
+    "answer": 45
+  },
+  {
+    "id": "L075",
+    "family": "Kombinatorik",
+    "prompt": "Eine Probe umfasst je ein Getränk aus vier Säften und vier Tees. Apfelsaft und Schwarztee dürfen nicht zusammen gewählt werden; Kürbissaft und Minztee ebenfalls nicht. Wie viele Paare bleiben möglich?",
+    "answer": 14
+  },
+  {
+    "id": "L076",
+    "family": "Zeitlogik",
+    "prompt": "Der Bus fährt um 16:04 Uhr ab. Der Weg zur Haltestelle dauert 11 Minuten, und Bea möchte dort 7 Minuten vor Abfahrt ankommen. Welche Minute zeigt die Uhr beim spätesten Aufbruch?",
+    "answer": 46
+  },
+  {
+    "id": "L077",
+    "family": "Wege",
+    "prompt": "Eine Schildkröte blickt nach Westen. Sie geht 3 Felder vorwärts, dreht sich um 90 Grad nach rechts, geht 1 Feld, dreht sich um 90 Grad nach links und geht 2 Felder. Wie viele Gitterkanten sind es auf kürzestem Weg zurück?",
+    "answer": 6
+  },
+  {
+    "id": "L078",
+    "family": "Aussagenlogik",
+    "prompt": "Vier Kästchen sind von 1 bis 4 nummeriert. Genau zwei sind markiert. Nummer 1 ist genau dann markiert, wenn Nummer 2 markiert ist. Nummer 3 ist markiert. Welche Nummer hat das andere markierte Kästchen?",
+    "answer": 4
+  },
+  {
+    "id": "L079",
+    "family": "Zustände",
+    "prompt": "Auf einem Tablett liegen die Plättchen 2, 6, 4, 7 von links nach rechts. Das linke Plättchen wird ganz nach rechts gelegt. Dann kommt die 9 ganz rechts dazu. Danach wird das linke Plättchen weggenommen. Welche Zahl steht jetzt an dritter Stelle von links?",
+    "answer": 2
+  },
+  {
+    "id": "L080",
+    "family": "Optimierung",
+    "prompt": "Fünf Kisten belegen 2, 3, 4, 6 und 6 Stellplätze. Die Regalböden haben jeweils 9 Stellplätze. Auf jedem Boden dürfen höchstens zwei Kisten stehen und keine Kiste darf aufgeteilt werden. Wie viele Böden braucht man mindestens?",
+    "answer": 3
+  },
+  {
+    "id": "L081",
+    "family": "Reihenfolge",
+    "prompt": "Die Plätze einer Schlange sind von vorn mit 1 bis 10 nummeriert. Ivo steht auf Platz 6. Nia ist zwei Plätze vor ihm, Pia fünf Plätze hinter Nia, Lotta zwei vor Pia und Emil vier vor Lotta. Auf welchem Platz steht Emil?",
+    "answer": 3
+  },
+  {
+    "id": "L082",
+    "family": "Mengen",
+    "prompt": "Von 23 Rezepten enthalten 12 Nüsse und 15 Kakao. Vier enthalten Nüsse, aber keinen Kakao. Wie viele enthalten weder Nüsse noch Kakao?",
+    "answer": 4
+  },
+  {
+    "id": "L083",
+    "family": "Verteilung",
+    "prompt": "In zwei Ordnern stecken zusammen 31 Blätter. Im grünen Ordner stecken vier Blätter weniger als das Vierfache der Blattzahl im blauen. Wie viele Blätter stecken im grünen Ordner?",
+    "answer": 24
+  },
+  {
+    "id": "L084",
+    "family": "Zahlenbedingungen",
+    "prompt": "Aus der Einer- und der Zehnerziffer einer zweistelligen Zahl bildet man die Zahl in umgekehrter Reihenfolge. Beide Zahlen ergeben zusammen 132; die ursprüngliche Zahl ist um 36 größer. Wie lautet sie?",
+    "answer": 84
+  },
+  {
+    "id": "L085",
+    "family": "Kombinatorik",
+    "prompt": "Ein Namensschild bekommt nacheinander drei verschiedene Zeichen. Vorn sind nur A und B erlaubt, in der Mitte nur A, B und C, hinten nur B, C und D. Wie viele Schilder sind möglich?",
+    "answer": 7
+  },
+  {
+    "id": "L086",
+    "family": "Zeitlogik",
+    "prompt": "Ein Signal ertönt ab Minute 0 alle 5 Minuten. Ein zweites Signal beginnt erst in Minute 11 und ertönt von da an alle 3 Minuten. In welcher Minute ertönen sie erstmals gemeinsam?",
+    "answer": 20
+  },
+  {
+    "id": "L087",
+    "family": "Wege",
+    "prompt": "Auf einem Gitter geht ein Bote von (0,0) nach (3,3). Pro Schritt erhöht er genau eine Koordinate um 1. Wege über die nasse Stelle (2,2) zählen nicht. Wie viele Wege bleiben?",
+    "answer": 8
+  },
+  {
+    "id": "L088",
+    "family": "Aussagenlogik",
+    "prompt": "Genau zwei dieser Aussagen über eine ganze Zahl von 1 bis 9 sind falsch: Die Zahl ist größer als 5. Sie ist nicht 4. Sie ist durch 4 teilbar. Sie ist größer als 2. Welche Zahl ist es, wenn sie auch durch 2 teilbar ist?",
+    "answer": 4
+  },
+  {
+    "id": "L089",
+    "family": "Zustände",
+    "prompt": "Von sechs Wandersteinen sind die Nummern 1 und 6 mit dem Pfeil nach oben gelegt; alle anderen zeigen den Pfeil nach unten. Nacheinander werden die Steine 2 bis 5, dann alle ungeraden und zuletzt 1 und 6 gewendet. Wie viele Pfeile zeigen jetzt nach unten?",
+    "answer": 3
+  },
+  {
+    "id": "L090",
+    "family": "Optimierung",
+    "prompt": "Genau 32 Pakete kommen auf je einen Handwagen mit Platz für 4 oder 7 Pakete. Jeder verwendete Wagen muss ganz voll werden. Es gibt nur drei Wagen für je 4 Pakete. Wie wenige Wagen können genügen?",
+    "answer": 5
+  },
+  {
+    "id": "L091",
+    "family": "Reihenfolge",
+    "prompt": "Sechs Züge fahren zu verschiedenen Zeiten ab. Elbe fährt vor Main. Isar und Lech fahren vor Elbe. Saale fährt nach Main und Weser nach Saale. Der wievielte Zug ist Main?",
+    "answer": 4
+  },
+  {
+    "id": "L092",
+    "family": "Mengen",
+    "prompt": "Fünf Beete enthalten Minze, sechs Salbei und sieben Thymian. Zwei enthalten sowohl Minze als auch Salbei, drei Minze und Thymian und drei Salbei und Thymian. In jeder Paarzahl steckt auch das einzige Beet mit allen drei Kräutern. Wie viele Beete enthalten Salbei und keines der beiden anderen Kräuter?",
+    "answer": 2
+  },
+  {
+    "id": "L093",
+    "family": "Verteilung",
+    "prompt": "In zwei Sparschweinen A und C liegt anfangs dieselbe Anzahl Münzen. Aus A wandern 5 nach B, aus C 3 nach A, aus B 2 nach C und aus C 4 nach B. Am Ende liegen in C 8 Münzen. Wie viele liegen dann in A?",
+    "answer": 11
+  },
+  {
+    "id": "L094",
+    "family": "Zahlenbedingungen",
+    "prompt": "Ein Betrieb hat 51 bis 78 Tassen. Nach dem Packen in Achterkartons bleiben fünf lose Tassen. In Sechserkartons würde eine Tasse übrig bleiben. Wie viele Tassen gibt es?",
+    "answer": 61
+  },
+  {
+    "id": "L095",
+    "family": "Kombinatorik",
+    "prompt": "Von sieben unterschiedlichen Stellplätzen liegen drei im Freien, vier in der Halle. Zwei werden reserviert, davon mindestens einer im Freien. Zwei bestimmte Plätze im Freien dürfen nicht gemeinsam reserviert werden. Wie viele ungeordnete Platzpaare sind möglich?",
+    "answer": 14
+  },
+  {
+    "id": "L096",
+    "family": "Zeitlogik",
+    "prompt": "Um 22:45 Uhr beginnt eine 35-minütige Probe. Nach 25 Minuten Pause beginnt eine zweite Probe, die 18 Minuten dauert. Welche Minute zeigt die Uhr am Ende der zweiten Probe?",
+    "answer": 3
+  },
+  {
+    "id": "L097",
+    "family": "Wege",
+    "prompt": "Ein Rover blickt nach Osten und fährt 2 Felder vorwärts. Dann biegt er rechts ab und fährt 3 Felder, biegt erneut rechts ab und fährt 2 Felder. Zuletzt biegt er links ab und fährt 1 Feld. Wie viele Felder muss er ohne Diagonalen mindestens zurückfahren, um wieder zum Start zu gelangen?",
+    "answer": 4
+  },
+  {
+    "id": "L098",
+    "family": "Aussagenlogik",
+    "prompt": "Fünf Warnlichter sind von 1 bis 5 nummeriert. Licht 5 leuchtet. Licht 1 leuchtet genau dann, wenn Licht 3 leuchtet. Von den Lichtern 2 und 4 leuchtet genau eines. Licht 4 ist aus. Insgesamt leuchten vier Lichter. Welche Nummer hat das einzige dunkle Licht?",
+    "answer": 4
+  },
+  {
+    "id": "L099",
+    "family": "Zustände",
+    "prompt": "Von links stehen die Wagen 1, 4, 3, 8 in einer Reihe. Wagen 6 kommt links dazu. Dann wird die Reihenfolge umgedreht, der linke Wagen entfällt und der nun linke Wagen rückt ganz nach rechts. Welche Wagennummer steht an dritter Stelle von links?",
+    "answer": 6
+  },
+  {
+    "id": "L100",
+    "family": "Optimierung",
+    "prompt": "Sechs Bündel wiegen 1, 2, 4, 5, 6 und 8 kg. Ein Korb darf höchstens zwei Bündel bis zu einem Gesamtgewicht von 8 kg aufnehmen. Wie viele Körbe braucht man mindestens, um alle Bündel einzupacken?",
+    "answer": 4
+  }
+]

@@ -1,0 +1,7 @@
+# Runtime wheels for launcher.py and server.py (use a local wheelhouse).
+gguf==0.17.0
+Jinja2==3.1.6
+MarkupSafe==3.0.2
+numpy==2.2.6
+PyYAML==6.0.2
+tqdm==4.67.1
