@@ -721,7 +721,7 @@ class H(BaseHTTPRequestHandler):
             phases = []
             phase_ids = ids
             # Bound the first phase so an in-flight draft window cannot consume the answer reserve.
-            phase_max = min(mx, budget + 2) if budget is not None else mx
+            phase_max = min(mx, 1 if budget == 0 else budget + 2) if budget is not None else mx
             phase_i = 0
             generated_total = 0
             prompt_ms_total = 0.0

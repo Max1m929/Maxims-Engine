@@ -9,7 +9,19 @@ authenticated, OpenAI-style chat endpoint on loopback.
 
 [Install](INSTALL.md) · [Measurements](BENCHMARKS.md) · [Run the benchmarks](bench/README.md) · [Credits](NOTICE.md)
 
-## Choose a profile
+## V5.2 long-context experiment
+
+This branch keeps the full FP16 search index on each GPU in the
+Performance profile. It uses 320 MiB more VRAM per card. The actual
+key/value cache still uses a 16,384-position GPU ring backed by host RAM.
+Both profiles now use a fixed one-token first phase for zero-budget requests.
+
+At **129,006 input tokens**, Performance improved from **19.30 to 71.52 tok/s**
+with identical generated IDs in a controlled story test on two P100s.
+[Protocol and limits](BENCHMARKS.md#controlled-long-context-experiment).
+The V5.1 RC is on `main`.
+
+## V5.1 profile baselines
 
 | Profile | Dense weights | Math + logic | Decode |
 |---|---|---:|---:|
@@ -27,7 +39,7 @@ prefill chunks and lookup depth 3. The 196,608-token context includes the
 prompt and response; the output limit is 131,072 or the available room,
 whichever is smaller. Weight conversion happens in memory.
 
-**Long context:** With 129,000 fresh input tokens, reading the synthetic
+**V5.1 long context:** With 129,000 fresh input tokens, reading the synthetic
 archive took 450.12 seconds. For a 256-token story, decode dropped from
 80.98 to 18.44 tok/s. A cached follow-up read 2,023 new tokens in 10.06 s.
 See the [context measurements](BENCHMARKS.md#context-and-cache).

@@ -137,3 +137,28 @@ tokens are too few for a sustained speed estimate. The two long stories
 therefore agree within 1% in decode rate despite different documents.
 This is not a replay of earlier K/V-quantized benchmarks with tool schemas.
 Reproduce with `python -B bench/context.py --project`.
+
+## Controlled long-context experiment
+
+V5.2 experimental, Performance, peer exchange, lookup 3. In both arms
+we limited the first generation phase to one token when the reasoning
+budget was zero. This removes a timing-dependent difference in the
+transition to visible text. The V5.1 column below uses the original
+V5.1 Performance executable with that same server adjustment. Earlier
+tables report the original protocol and should not be pooled with this one.
+
+| Same synthetic Python archive | V5.1 control | V5.2 GPU index |
+|---|---:|---:|
+| 235 input, 256 output (tok/s) | 88.130 | 89.674 |
+| 129,006 fresh input, 256 output (tok/s) | 19.296 | 71.524 |
+| Fresh prefill (s) | 456.757 | 280.323 |
+| Follow-up: 126,976 cached + 2,024 new, prefill (s) | 10.200 | 4.652 |
+| Story repeated after follow-up (tok/s) | 19.112 | 73.348 |
+
+All six output sequences matched across arms, including arithmetic,
+vision, both stories, the reference number and the repeated story.
+Both stories reached the 256-token limit. The reference number was
+correct; it took only four generated tokens, too few for a rate claim.
+One run per arm; this is a throughput comparison, not a long-context
+quality benchmark. Run `python -B bench/context.py --project` against
+a fresh server to exercise the short story, long story and follow-up.

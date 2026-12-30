@@ -4363,10 +4363,10 @@ static size_t kv_place(Model& M, Card& K, bool set) {
     for (int il = 0; il < M.nb; ++il) {
         Block& b = K.B[(size_t) il];
         if (b.kind != K_MQA) continue;
-        __half *k = at(r, HD), *v = at(r, HD), *ki = at(std::min(M.ctx,32768), ID), *tb = M.kvram ? at(M.ctx, 2) : nullptr;
+        __half *k = at(r, HD), *v = at(r, HD), *ki = at(M.ctx, ID), *tb = M.kvram ? at(M.ctx, 2) : nullptr;
         if(set){
-            b.K=k;b.V=v;b.Ki=b.fastI=ki;b.tab=(int*)tb;
-            CK(cudaHostAlloc((void**)&b.slowI,(size_t)M.ctx*ID*2,cudaHostAllocMapped|cudaHostAllocPortable));
+            b.K=k;b.V=v;b.Ki=ki;b.tab=(int*)tb;
+            std::fprintf(stderr,"V52INDEX card=%d rows=%d\n",K.c,M.ctx);
         }
     }
     return o;
