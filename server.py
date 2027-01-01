@@ -647,7 +647,9 @@ class H(BaseHTTPRequestHandler):
         if path == "/props":
             return self._send(200, {"default_generation_settings": {"n_ctx": A.ctx, "params": {"temperature": TEMP_DEFAULT}},
                                     "total_slots": 1, "model_alias": A.alias, "default_effort": EFFORT_DEFAULT, "hyperloop_mode": "off", "chat_template": TEMPLATE,
-                                    "build_info": "Maxims Engine V5.1 RC", "lookup": getattr(A, "lookup", 3), "modalities": {"vision": bool(A.mmproj), "audio": False}})
+                                    "build_info": "Maxims Engine V5.5 Experimental" if "THINK_ON" in os.environ else "Maxims Engine legacy",
+                                    "lora": "concise-think-1.0" if os.environ.get("THINK_ON") == "1" else "off",
+                                    "workflow_budget": None, "lookup": getattr(A, "lookup", 3), "modalities": {"vision": bool(A.mmproj), "audio": False}})
         if path == "/v1/models":
             return self._send(200, {"object": "list", "data": [{"id": A.alias, "object": "model", "owned_by": "m5n",
                                                                 "meta": {"n_ctx_train": 1048576, "n_ctx": A.ctx}}]})

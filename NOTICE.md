@@ -25,3 +25,6 @@ See the [ggml authors' MIT license](third_party/llama-LICENSE). The libraries
 are built separately. CUDA, Python packages, the [Mistral AI model](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview),
 the Unsloth GGUF and vision projector are separate and subject to their own terms.
 No weights, personal data or third-party benchmark datasets are distributed.
+## V5.5 additions
+
+The optional concise-think adapter is by [rdsm](https://huggingface.co/rdsm/NemoChonk-Nano-95B-A7B-Preview-concise-think-lora). See the [MLX reference](https://github.com/regismesquita/rdsm-omlx-chonk-m1max). The Pascal port and packing utility ship without weights. The disabled ATS code adapts [Scream-P100 short attention](https://github.com/Megla123/Scream-P100/blob/3d47b7a266fd8e5b5eecd33b1e7d10b3a6afd6ad/engine-m5n/src/m5n_atw.cuh); its MIT notice is retained in `src/performance/m5n_ats.cuh`.

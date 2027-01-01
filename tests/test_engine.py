@@ -69,16 +69,19 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(env["M5N_CHUNK"], "1024")
         self.assertEqual(env["M5N_EFFORT"], "high")
 
-    def test_performance_peer_is_explicit_and_boot_scoped(self):
-        args = SimpleNamespace(profile="performance", peer=True, port=8082, alias="scream-iq")
-        params = (args, ["a", "b", "c"], "model", "projector", "GPU-a,GPU-b", "test")
-        with patch.object(Path, "read_text", return_value="intel_iommu=on"):
+    def test_serial_host_defaults_and_invalid_modes(self):
+        def spec(**extra):
+            args = SimpleNamespace(profile="performance", port=8082, alias="scream-iq", **extra)
+            return launcher.launch_spec(args, ["a", "b", "c"], "model", "projector", "GPU-a,GPU-b", "test")
+        with patch.dict(os.environ, {"THINK_ON": "1", "THINK_FILE": "foreign", "M5N_XCHG": "peer"}):
+            argv, env = spec()
+        self.assertEqual(argv[argv.index("--lookup") + 1], "0")
+        self.assertEqual([env[x] for x in ("M5N_XCHG", "THINK_ON", "THINK_FILE", "M5N_CHUNK",
+                                          "M5N_V55_BOUNDARY", "M5N_V55_TOOL", "M5N_ATS")],
+                         ["host", "0", "/dev/zero", "1024", "1", "1", "0"])
+        for options in (dict(peer=True), dict(lookup=3), dict(lora=Path(__file__))):
             with self.assertRaises(ValueError):
-                launcher.launch_spec(*params)
-        with patch.object(Path, "read_text", side_effect=["intel_iommu=off", "boot"]):
-            _, env = launcher.launch_spec(*params)
-        self.assertEqual([env[x] for x in ("M5N_XCHG", "MAXIMS_PEER_BOOT", "M5N_V51_PEER",
-                                          "M5N_MVS", "IQ_LONG_K")], ["peer", "boot", "1", "5", "0"])
+                spec(**options)
 
     def test_check_does_not_exec_and_failed_power_blocks_serve(self):
         args = ["launcher.py", "check", "--model", "model", "--mmproj", "projector"]

@@ -1,3 +1,77 @@
+# V5.5 Experimental measurements
+
+Two Tesla P100 PCIe 16 GB, 125 W each, Xeon W-2125, 32 GB RAM, Linux,
+CUDA 12.9, driver 580.196.07. Serial requests, mapped host exchange,
+lookup 0, no MTP or graphs. External cooling and fault monitoring.
+Times exclude model loading and cooling between requests. Decode rates
+exclude prefill. The final replay and programming tests used the same
+native Performance binary. The public launcher packages the settings
+without the lab's machine-specific supervisor.
+
+## Long-context replay on the final build
+
+A synthetic archive with a reference number was followed by a story prompt,
+a question about the number, then the original story prompt. The model was
+already resident; the first request had no cached prefix. Temperature zero,
+adapter off, reasoning budget zero, 256 generated tokens per story plus a
+forced reasoning boundary. The short answer was **7481**.
+
+| Checkpoint policy | Reused tokens | Question | Return | Return IDs vs cold |
+|---|---:|---:|---:|---|
+| Earlier integration, short tail | 191,936 | 1.024 s | 4.429 s | First difference at index 77 |
+| Additional tail disabled | 188,416 | 10.532 s | 13.445 s | Identical |
+| V5.5 full-block checkpoint | 191,488 | 2.189 s | 5.440 s | Identical |
+
+Cold request: 192,006 input tokens, 460.861 s total, 74.76 tok/s decode.
+The next two requests read only 512 and 518 tokens. Return decode: 74.91 tok/s.
+The fix prevents a short follow-up from recreating the old partial-block
+checkpoint in the split-index regime. The first two controls used earlier
+builds. These are individual observations, not a general speed ratio or
+a broad quality test at 192K. No 256K or 512K claim.
+
+## Programming regression on the final build
+
+High, temperature zero, no separate reasoning cap, concise-think 1.0.
+Twelve implementation tasks passed 114/114 assertions; eight debugging
+tasks passed 77/77. Ten simulated tool workflows succeeded, including five
+retry cases. All 20 visible code outputs matched both earlier runs.
+No forced reasoning exits or length cutoffs. The 191 assertions are not
+191 independent tasks. This was a separate short-context local suite.
+
+| Configuration | Passed | Sum of HTTP times |
+|---|---:|---:|
+| V5.4 1.0 | 191/191 | 239.362 s |
+| Earlier integration without revised IQ2 UP headers | 191/191 | 242.009 s |
+| V5.5 1.0 | 191/191 | 237.197 s |
+
+Single runs do not establish a reliable speed gain. The local task suite
+and prompts are not bundled. The separate endpoint smoke test exercised
+GPU vision, a tool call and its result, and authenticated streaming.
+
+## Development comparisons, not final-build scores
+
+- **IQ2 UP:** in a short ABBA comparison before the checkpoint fix, the
+  earlier integration averaged 87.196 tok/s versus 89.197 with both revised
+  headers. Each run matched all 3,080 recorded IDs. LoRA was off.
+- **Tool cache:** on 36,122-token synthetic branches, three follow-ups
+  totaled 17.378 s on V5.4 and 4.756 s with the hybrid policy (72.63% less
+  time, or 13.10% less including the initial cold request). The branches
+  read 538, 538 and 66 tokens and matched cold IDs. Not an end-to-end agent score.
+- **Full Q5:** the selected 4×4 configuration matched 6,291,456 reference
+  logits bit for bit. The projection was about 11% faster in isolation.
+- **Not selected:** short-attention ATS ran at 87.249 vs 87.379 tok/s and
+  stays disabled. The warp index search was slower despite identical scores.
+  The BF16 alternative was not adopted. No redundant host wait was proven
+  safe to remove. A near-end partial checkpoint was faster but failed replay.
+- Earlier High math/logic results (194/200 with LoRA 1.0) came from the
+  incomplete integration, not the corrected build. The adapter is a coding
+  option, not a universal quality recommendation.
+
+The following historical results use different binaries and transfer modes.
+The original [benchmark kit](bench/README.md) covers those older workloads.
+
+---
+
 # Maxims Engine · V5.1 RC measurements
 
 **Hardware:** two Tesla P100 PCIe 16 GB, Gen3 ×16, 125 W limit each,

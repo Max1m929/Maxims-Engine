@@ -53,7 +53,7 @@ __global__ void iq_block_gemm(IQWeights W,const PfTile* tiles,const int* order,
             X[col][h+2][b]=v.z;X[col][h+3][b]=v.w;
 #endif
         }
-        const auto g=iq_unpack(base+j*bytes,type,l);
+        const auto g=iq_unpack_weight<up,type>(base+j*bytes,type,l);
         float w[8];
 #ifdef IQ_LATTICE_UNPACK
 #pragma unroll

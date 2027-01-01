@@ -2,6 +2,7 @@
 """Check or run Maxims Engine in the foreground on Linux."""
 import argparse
 import csv
+import hashlib
 from decimal import Decimal
 import importlib
 import os
@@ -105,9 +106,25 @@ def checked_gpus(indices):
 
 def launch_spec(args, paths, model, projector, devices, key):
     engine, tokenizer, vision = paths
+    fast = args.profile == "performance"
+    adapter = getattr(args, "lora", None)
+    lookup = getattr(args, "lookup", None)
+    if lookup is None:
+        lookup = 0 if fast else 3
+    if fast and lookup != 0:
+        raise ValueError("V5.5 requires serial decode (--lookup 0)")
+    if getattr(args, "peer", False):
+        raise ValueError("this branch supports host exchange only")
+    if adapter is not None:
+        if not fast:
+            raise ValueError("--lora requires performance")
+        if (adapter.is_symlink() or not adapter.is_file() or adapter.stat().st_size != 15204352
+                or hashlib.sha256(adapter.read_bytes()).hexdigest() !=
+                "e24696db3b54dadee4e127f88ca3603754bf79cbf75d2cc0d77cb427e044f430"):
+            raise ValueError("expected the pinned packed 1.0 adapter; see INSTALL.md")
     argv = [
         sys.executable, "-IBu", str(ROOT / "server.py"),
-        "--lookup", str(getattr(args, "lookup", 3)),
+        "--lookup", str(lookup),
         "--port", str(args.port), "--alias", args.alias,
         "--model", str(model), "--mmproj", str(projector),
         "--engine", str(engine), "--tok", str(tokenizer), "--vis", str(vision),
@@ -116,15 +133,16 @@ def launch_spec(args, paths, model, projector, devices, key):
     env = {name: os.environ[name] for name in ("PATH", "LANG", "LC_ALL", "LD_LIBRARY_PATH")
            if name in os.environ}
     env.update(PROFILE, CUDA_VISIBLE_DEVICES=devices, M5N_MMPROJ=str(projector), GOLDEN_API_KEY=key)
-    fast = args.profile == "performance"
     env.update(M5N_IQ_MOE_ROWS="1", M5N_GDP_LEAP="1", M5N_CHUNK="1024",
                M5N_PF_HALF="1", IQ_LONG_K="0" if fast else "1",
                M5N_V51_Q8="1", M5N_MVS="5" if fast else "0", M5N_MVQG="1",
-               M5N_V51_PEER=str(int(args.peer and fast)), M5N_V51_PEER_VERIFY="0")
-    if args.peer:
-        if "intel_iommu=off" not in Path("/proc/cmdline").read_text().split():
-            raise ValueError("peer mode requires a verified Intel IOMMU-off boot; omit --peer for host mode")
-        env.update(M5N_XCHG="peer", MAXIMS_PEER_BOOT=Path("/proc/sys/kernel/random/boot_id").read_text().strip())
+               M5N_V51_PEER="0", M5N_V51_PEER_VERIFY="0")
+    if fast:
+        # The measured binary always initializes a fixed-size buffer, even when disabled.
+        env.update(THINK_FILE=str(adapter.resolve()) if adapter else "/dev/zero",
+                   THINK_ON="1" if adapter else "0", M5N_WGRAPH="0", M5N_ATS="0",
+                   M5N_V55_TOOL="1", M5N_V55_BOUNDARY="1", M5N_IDXS="131072",
+                   M5N_SNAPS="12", M5N_SNAP_EVERY="4096", MAXIMS_WORKFLOW_BUDGET="-1")
     return argv, env
 
 
@@ -144,8 +162,8 @@ def main():
     parser.add_argument("--port", type=port_number, default=8082)
     parser.add_argument("--alias", default="scream-iq")
     parser.add_argument("--profile", choices=("performance", "quality"), default="performance")
-    parser.add_argument("--lookup", choices=(0, 3), type=int, default=3)
-    parser.add_argument("--peer", action="store_true", help="Require bidirectional GPU exchange on supported bare-metal Linux")
+    parser.add_argument("--lookup", choices=(0, 3), type=int)
+    parser.add_argument("--lora", type=Path, help="Packed concise-think 1.0 file (Performance only)")
     args = parser.parse_args()
     if sys.platform != "linux" or sys.version_info < (3, 10):
         parser.error("Linux and Python 3.10+ are required")

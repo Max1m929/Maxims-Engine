@@ -1,4 +1,4 @@
-# Maxims Engine RC — offline Linux build
+# Maxims Engine V5.5 Experimental — offline Linux build
 
 Build both Tesla P100 (`sm_60`) engines on Linux x86-64. The build uses a local
 toolchain and a local llama.cpp checkout. It needs no GPU, model files or
@@ -13,8 +13,8 @@ Verify both hashes before loading. The launcher checks names and sizes only.
 
 ## What to provide
 
-- **Resolved engine sources:** `src/performance/` from `v51sp` and
-  `src/quality/` from `v51r`. Both directories already contain all 27 files. [`helpers/sources.sha256`](helpers/sources.sha256) lists and
+- **Resolved engine sources:** `src/performance/` (28 V5.5 files) and
+  `src/quality/` from `v51r`. The legacy tree has 27 files. [`helpers/sources.sha256`](helpers/sources.sha256) lists and
   pins the exact release files, including each profile's `m5n.cu`. Preserve
   their bytes and LF line endings. There is no patch or code generation step.
 - **llama.cpp:** a complete, clean local Git checkout at
@@ -36,15 +36,15 @@ bash build.sh --check-llama
 JOBS=2 bash build.sh
 ```
 
-`--check` verifies both engine source trees and the two shared Golden helper
-sources without invoking build tools. `--check-llama` also checks the commit,
+`--check` verifies both engine source trees and the shared native helpers and adapter
+converter without invoking build tools. `--check-llama` also checks the commit,
 working tree and required checkout paths. Set `CC`, `CXX` or `NVCC` if needed;
 the defaults are `gcc-13`, `g++-13` and `nvcc` on `PATH`. `JOBS` controls the
 shared library build; the two CUDA compilations run in sequence.
 
 | Output | Purpose |
 | --- | --- |
-| `build/engine-performance` | `v51sp` engine |
+| `build/engine-performance` | V5.5 serial engine |
 | `build/engine-quality` | `v51r` engine |
 | `build/m5n_tok` | Shared local GGUF tokenizer |
 | `build/vis27` | Shared pixel preparation for GPU vision |
@@ -107,20 +107,36 @@ image preparation.
 The source-only release does not include built executables, GGUFs, dependency
 wheels or the toolchain.
 
-## Optional peer exchange
+## Optional concise-think 1.0
 
-Start in host mode (the default). Add `--peer` only on compatible Intel
-bare-metal systems already configured for peer DMA. This RC requires
-`intel_iommu=off` on the current boot and no IOMMU group on either GPU.
-Disabling DMA isolation has security implications. The launcher does not
-change any boot or power settings. See [NVIDIA's Linux IOMMU guidance](https://docs.nvidia.com/cuda/archive/12.9.1/cuda-c-programming-guide/index.html#iommu-on-linux).
-Use the default on other systems.
+Performance defaults to `THINK_ON=0`. The serial engine initializes a fixed
+buffer in both modes. With the adapter disabled, the launcher supplies Linux
+`/dev/zero` instead of requiring a weights file. The lab baseline loaded an
+inactive packed file; neither mode applies its residuals.
 
-At startup the native engine checks the boot ID supplied by the launcher,
-PCI devices, peer access in both directions and a mailbox test on both
-cards. Failure stops startup; omit `--peer` for mapped host exchange.
-Performance also uses peer copies for eligible prefill data; Quality keeps
-prefill on the host. A launcher `check` does not exercise the native path.
+For the coding profile obtain `adapter_weights.safetensors` from
+[rdsm's pinned revision](https://huggingface.co/rdsm/NemoChonk-Nano-95B-A7B-Preview-concise-think-lora/tree/adaf3e59f5abb512a13f424e07a01f0f0677a647).
+Keep the weights outside the repository. Use the Python environment above.
+The converter verifies the input SHA-256 and writes a new file exclusively.
+
+```bash
+python3 helpers/convert.py /path/to/adapter_weights.safetensors "$HOME/scale10.bin" --tenths 10
+python3 launcher.py check --model "$MODEL" --mmproj "$MMPROJ" --gpus 0,1 --lora "$HOME/scale10.bin"
+python3 launcher.py serve --model "$MODEL" --mmproj "$MMPROJ" --gpus 0,1 --lora "$HOME/scale10.bin"
+```
+
+The launcher accepts only the 15,204,352-byte packed 1.0 file with SHA-256
+`e24696db3b54dadee4e127f88ca3603754bf79cbf75d2cc0d77cb427e044f430`.
+This is a decode-time adapter, not a GGUF merge or a generic PEFT loader.
+Stop the process and omit `--lora` to return to the baseline.
+
+## Runtime scope
+
+Use the launcher, not a bare engine invocation. Performance requires
+`--lookup 0` (default), 1,024-token blocks, 12 snapshots at a 4,096-token
+interval and a 16,384-token GPU KV ring backed by host RAM. The launcher
+selects mapped host exchange for both profiles; `--peer` is unavailable.
+The launcher checks power limits but does not set them or change boot settings.
 
 Use actively cooled cards, monitor both temperatures and leave both cards
 idle before launch. The lab watchdog was external to this package.

@@ -23,7 +23,7 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 root="$PWD"
 
 sha256sum --strict --check --quiet helpers/sources.sha256
-printf '%s\n' 'Verified performance (v51sp), quality (v51r), and shared helper sources.'
+printf '%s\n' 'Verified performance (V5.5), quality (v51r), and shared helper sources.'
 [[ "$mode" != --check ]] || exit 0
 
 : "${LLAMA_DIR:?Set LLAMA_DIR to the pinned local llama.cpp checkout (see INSTALL.md)}"
@@ -100,7 +100,7 @@ for profile in performance quality; do
         -o "$engine" "$src/m5n.cu" "$src/gguf_min.cpp" "$src/q4e_serve.cpp" "$src/iq_dense.cpp" \
         -I"$llama_dir/ggml/include" -L"$lib" -lggml-base -lcublas
 
-    # v51build checks the CUDA peer imports; only v51sp adds peer prefill copies.
+    # v51build checks the CUDA peer imports; only Performance adds peer prefill copies.
     expected=$'cudaDeviceCanAccessPeer\ncudaDeviceEnablePeerAccess'
     if [[ "$profile" == performance ]]; then
         expected+=$'\ncudaMemcpyPeerAsync'

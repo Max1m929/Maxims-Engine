@@ -45,6 +45,31 @@ __device__ __forceinline__ IQGroup iq_unpack(const uint8_t* b,int t,int l){
     }
     return {g,signs,delta,d};
 }
+// GGUF IQ2_XXS: half scale, then eight 8-byte groups. Read the payload
+// once as 32 adjacent uint16s; block starts need only be 2-byte aligned.
+// Call at a warp-uniform site. Each 4-lane group keeps its original
+// grid, signs and eight FP32 terms.
+__device__ __forceinline__ IQGroup iq_unpack_up_xxs(const uint8_t* b,int l){
+    const unsigned word=__ldg(reinterpret_cast<const uint16_t*>(b+2)+l);
+    const int j=l&3;
+    const unsigned grid_pair=__shfl_sync(0xffffffffu,word,j>>1,4);
+    const unsigned grid=(grid_pair>>((j&1)*8))&255u;
+    const unsigned low=__shfl_sync(0xffffffffu,word,2,4);
+    const unsigned high=__shfl_sync(0xffffffffu,word,3,4);
+    const unsigned packed=low|(high<<16);
+    float d=__half2float(*reinterpret_cast<const __half*>(b));
+    d*=(0.5f+(packed>>28))*0.25f;
+    return {iq2xxs_grid[grid],ksigns_iq2xs[(packed>>(7*j))&127],0.f,d};
+}
+
+template<bool up,int fmt>
+__device__ __forceinline__ IQGroup iq_unpack_weight(const uint8_t* b,int type,int l){
+    if constexpr(up && fmt==16) return iq_unpack_up_xxs(b,l);
+    if constexpr(up && fmt==0)
+        if(type==16) return iq_unpack_up_xxs(b,l);
+    return iq_unpack(b,type,l);
+}
+
 template<bool up,int fmt=0>
 __global__ void iq_mat(IQWeights W,const int* ids,const float* x,const float* weights,float* y){
     constexpr int cols=up?LAT:FEC,rows=up?FEC:LAT;
@@ -55,7 +80,7 @@ __global__ void iq_mat(IQWeights W,const int* ids,const float* x,const float* we
     x+=(up?a/TK:a)*cols+8*l;
     float v=0;
 #pragma unroll 1
-    for(int j=0;j<cols/256;j++)v+=iq_unpack(base+j*bytes,type,l).dot(x+j*256);
+    for(int j=0;j<cols/256;j++)v+=iq_unpack_weight<up,fmt>(base+j*bytes,type,l).dot(x+j*256);
     v=warp_sum(v);
     if(!l)y[a*rows+r]=up?relu2c(v):v*weights[a];
 }
@@ -180,7 +205,7 @@ __global__ void iq_moe_rows_k(IQWeights W, const int* ids, const float* x,
             if constexpr (coal)
                 v[r] += iq_unpack_coal<type>(q, scales[r], j, lane).dot(a, b);
             else
-                v[r] += iq_unpack(q, type, lane).dot(a, b);
+                v[r] += iq_unpack_weight<up,type>(q, type, lane).dot(a, b);
         }
     }
 #pragma unroll
@@ -247,7 +272,7 @@ __global__ void iq_verify_rows_k(IQWeights W, const int* ids, const float* x,
             if constexpr (coal)
                 v[r] += iq_unpack_coal<type>(q, scales[r], j, lane).dot(a, b);
             else
-                v[r] += iq_unpack(q, type, lane).dot(a, b);
+                v[r] += iq_unpack_weight<up,type>(q, type, lane).dot(a, b);
         }
     }
 #pragma unroll
@@ -444,7 +469,7 @@ __global__ void iq_group(IQWeights W,const PfTile* tiles,const int* order,
     for(int k=0;k<iq_width;k++)a[k]=k<tile.n?order[tile.o0+k]:0;
 #pragma unroll 1
     for(int j=0;j<cols/256;j++){
-        auto g=iq_unpack(base+j*bytes,type,l);
+        auto g=iq_unpack_weight<up,type>(base+j*bytes,type,l);
 #pragma unroll
         for(int k=0;k<iq_width;k++)if(k<tile.n)
             v[k]+=g.dot(x+(up?a[k]/TK:a[k])*cols+8*l+j*256);

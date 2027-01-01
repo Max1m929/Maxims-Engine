@@ -1,5 +1,9 @@
 # Nano benchmark reproducibility kit
 
+**Historical protocol:** V5.5 Performance supports only `--lookup 0`.
+Use the serial commands only. Lookup-3 comparisons require an older engine.
+This kit does not contain the V5.5 local programming or replay suite.
+
 This standalone Python client reproduces three Nano workloads: the paired
 200-case integer-answer evaluation, the eight-prompt decode-speed run, and the
 optional Python80 run. It needs Python 3.10+ and the standard library only.

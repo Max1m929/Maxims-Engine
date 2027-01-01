@@ -8,6 +8,7 @@
 //   m5n --model NANO.gguf --tokens tokens.bin [--gen N] [--dump DIR] [--ctx C] [--slots S]
 #include "gguf_min.hpp"
 #include "m5n_kern.cuh"
+#include "m5n_ats.cuh"
 #include "q4e_serve.hpp"
 #include "m5n_pf.cuh"
 #include "m5n_pf3.cuh"
@@ -329,7 +330,43 @@ struct Mtp {   // the MTP head (blk.40) on one card (phase 4): MQA (its own K/V)
 };
 
 #include "iq.cuh"
+static bool thinking=false, use_adapter=false;
+static int think_steps=0;
+__global__ void rank_a(const float *x,const float *a,float *z,int n,int r){
+ int j=threadIdx.x, k=blockIdx.x;
+ __shared__ float sum[128];
+ float v=0;
+ for(int i=j;i<n;i+=128)v+=x[i]*a[i*r+k];
+ sum[j]=v;__syncthreads();
+ for(int d=64;d;d/=2){if(j<d)sum[j]+=sum[j+d];__syncthreads();}
+ if(!j)z[k]=sum[0];
+}
+__global__ void rank_b(const float *z,const float *b,float *y,int r){
+ int i=blockIdx.x*256+threadIdx.x;float v=0;
+ for(int j=0;j<r;j++)v+=z[j]*b[j*3072+i];
+ y[i]+=0.8f*v;
+}
+static void adapt(int c,int layer,int kind,const float*x,float*y,cudaStream_t st){
+ static float *buf[2]={},*tmp[2]={};
+ if(!buf[c]){
+  FILE*f=fopen(getenv("THINK_FILE"),"rb");if(!f)abort();
+  std::vector<float> h(3801088);
+  if(fread(h.data(),4,h.size(),f)!=h.size())abort();fclose(f);
+  CK(cudaMalloc(&buf[c],h.size()*4));CK(cudaMalloc(&tmp[c],256));
+  CK(cudaMemcpy(buf[c],h.data(),h.size()*4,cudaMemcpyHostToDevice));
+ }
+ if(!use_adapter || !thinking)return;
+ int off=(layer-32)*425984;
+ int n=3072,r=32;
+ if(kind==1){off+=196608;n=2048;off+=c*2048*32;}
+ if(kind==2){off=3407872;r=64;}
+ const float*a=buf[c]+off;
+ const float*b=a+(kind==1?(4096-c*2048):3072)*r;
+ rank_a<<<r,128,0,st>>>(x,a,tmp[c],n,r);
+ rank_b<<<12,256,0,st>>>(tmp[c],b,y,r);
+}
 struct Card {
+    std::atomic<bool> ats_logged{false};
     v51::Stats v51_q8;
     IQWeights expert_iq[28][2]{};
     bool iq_moe_rows_enabled = false;
@@ -1253,8 +1290,8 @@ struct Engine {
             if (m.rows == VH && m.cols == N)
                 {
                 static thread_local bool marked=false;
-                if(!marked){marked=true; std::fprintf(stderr,"V5COMPACT Q5 176\n");}
-                q5compact_head<2, 1><<<VH / 16, 256, 0, s>>>(m.q5, x, y, act);
+                if(!marked){marked=true; std::fprintf(stderr,"V5COMPACT Q5 176 V55_R4W4\n");}
+                q5compact_head<4, 1, 4><<<VH / 16, 128, 0, s>>>(m.q5, x, y, act);
             }
             else
                 q5mv<<<m.rows / 8, 256, 0, s>>>(m.q5, m.cols, x, y, act);
@@ -1706,6 +1743,10 @@ struct Engine {
         else token2(c, pos, head, fast_router);
     }
     // an attention block's mixer for one token at pos (MQA over the cache, the indexer past ITOP positions)
+    const bool ats_enabled = [] {
+        const char* value = env("M5N_ATS");
+        return value && std::strcmp(value, "1") == 0;
+    }();
     void attn_mixer(Card& K, const Block& b, int pos) {
         mv2(K, b.aw, K.xa, K.ay);
         if (att3 || K.kv_ram)   // (the three kernels below in one)
@@ -1715,7 +1756,23 @@ struct Engine {
             k_layernorm<<<1, 128, 0, K.st>>>(K.ay + QHC * HD + 2 * HD, b.ikn_w, b.ikn_b, K.ik, ID, M.eps_ln);
             k_idx_store<<<1, ID, 0, K.st>>>(K.ik, b.Ki, pos);
         }
-        attn_core(K, b, K.xa, K.ay, K.ao, pos);
+        if (ats_enabled && ats_eligible(pos, M.ctx, M.kvgrow ? K.kv_cap : M.ctx,
+                                        K.kv_ram, attn2 != 0, graphs, K.gcap) &&
+            b.K && b.V && K.ay && K.ao && K.sc && K.asum) {
+            const int n = pos + 1;
+            const int blocks = std::min(56, (n + 3) / 4);
+            k_ats_scores<<<blocks, 256, 0, K.st>>>(K.ay, b.K, n, K.sc);
+            CK(cudaGetLastError());
+            k_ats_weights<<<QHC, 256, 0, K.st>>>(n, K.sc, K.asum);
+            CK(cudaGetLastError());
+            k_ats_values<<<dim3(HD / ATS_VALUE_DIMS, QHC / ATS_VALUE_HEADS),
+                           ATS_VALUE_DIMS * ATS_VALUE_HEADS, 0, K.st>>>(b.V, n, K.sc, K.asum, K.ao);
+            CK(cudaGetLastError());
+            if (!K.ats_logged.exchange(true, std::memory_order_relaxed))
+                std::fprintf(stderr, "M5N_ATS dispatch card=%d T=1 n=%d\n", K.c, n);
+        } else {
+            attn_core(K, b, K.xa, K.ay, K.ao, pos);
+        }
         mv2(K, b.awo, K.ao, K.part);
     }
     // the attention of the query at pos (its block input xa, its q / K / V row ay, out ao) over positions 0 .. pos, the K/V and
@@ -2092,11 +2149,19 @@ struct Engine {
             if (b.dense) {
                 mv2(K, b.fu, K.xf, K.sh, 1);
                 mv2(K, b.fd, K.sh, K.part);
+                if (thinking && use_adapter && il>=32 && il<=39 && il!=35) {
+                    if (!c) adapt(c,il,0,K.xf,K.part,K.st);
+                    if (il<38) adapt(c,il,1,K.sh,K.part,K.st);
+                }
                 next_reads(K, il, r1, r2);
                 k_join<<<1, 1024, 0, K.st>>>(K.part, K.X8, c, K.streams, b.hcf_m, b.hcf_w, r1, r2, eps);
             } else if (b.moe) {
                 mv2(K, b.su, K.xf, K.sh, 1);
                 mv2(K, b.sd, K.sh, K.part);
+                if (thinking && use_adapter && il>=32 && il<=39 && il!=35) {
+                    if (!c) adapt(c,il,0,K.xf,K.part,K.st);
+                    if (il<38) adapt(c,il,1,K.sh,K.part,K.st);
+                }
                 if (ovl) {
                     if (!K.gcap) CK(cudaStreamWaitEvent(K.st, K.evexp, 0));
                     else if (K.xfork) {
@@ -2114,6 +2179,7 @@ struct Engine {
             if (dump_layers && c == 0) dump_streams(K, il);
         }
         if (head) {   // (a prompt's positions before its last need no logits: the serving side's prefill skips the head)
+            if (thinking && use_adapter) adapt(c,40,2,K.xa,K.xa,K.st);
             mv2(K, K.out, K.xa, K.logits);
             argmax(K, K.logits, VH * c, K.am);
             CK(cudaMemcpyAsync(am[c], K.am, 8, cudaMemcpyDeviceToHost, K.st));
@@ -3793,9 +3859,13 @@ struct Engine {
         for (int t = 0; t < T; ++t) emb_row(toks[t], p0 + t, hembT + (size_t) t * N);
     }
     // both cards read toks[0 .. T) at positions p0 ..; the next greedy token after the last (head) or -1
-    int run_chunk(const int* toks, int p0, int T, bool head) {
+    int run_chunk(const int* toks, int p0, int T, bool head, const std::vector<SnapAt>* tail=nullptr) {
         set_chunk_emb(toks, p0, T);
-        g_pool.both([&](int c) { chunk(c, p0, T, head); });
+        g_pool.both([&](int c) {
+            sn_step(c, tail, 0);
+            chunk(c, p0, T, head);
+            sn_at[c].clear();
+        });
         prefill_report();
         return head ? (am[0][0] >= am[1][0] ? f2i(am[0][1]) : f2i(am[1][1])) : -1;
     }
@@ -4927,8 +4997,20 @@ struct M5nServe : q4e::ServeEngine {
             fork(cs, x->pend);
             if (const int r = Park::resume(*x, cs); r > k || (e && r == k && x->used > e->used)) e = x, k = r;
         }
-        const bool back = e && k >= own + pk.min_gain;
-        if (pend - (back ? 0 : own) >= pk.min_len && (int) toks.size() >= pk.min_len) park(back ? e.get() : nullptr);
+        // A tool checkpoint can hide a previously large fork. Keep the park
+        // option for mid-sized results only when the old regular checkpoint
+        // was distant and the shared prefix includes TOOL_CALLS near own.
+        bool tool_branch = false;
+        if (env("M5N_V55_TOOL") && snap_new && E.lm==1 && pk.min_len==1024 &&
+            pk.min_gain==512 && own>=2048 && own%8==0 && own%snap_every>=512 &&
+            s>=own+8 && s<pend-1 && pend-own>=512 && pend-own<1024) {
+            for (int j=own;j<own+8;++j)
+                if (ids[j]==9) tool_branch=true;
+        }
+        const bool back = e && k >= own + (tool_branch ? 384 : pk.min_gain);
+        if (tool_branch)
+            std::fprintf(stderr,"V55_HYBRID own=%d best=%d back=%d\n",own,k,int(back));
+        if (pend - (back ? 0 : own) >= (tool_branch ? 512 : pk.min_len) && (int) toks.size() >= pk.min_len) park(back ? e.get() : nullptr);
         if (back) unpark(e, k, n);
     }
     int vocab() const override { return VOCAB; }
@@ -5294,6 +5376,7 @@ struct M5nServe : q4e::ServeEngine {
         return next;
     }
     int read_prompt(const int* ids, int n, const std::function<bool(int)>& chunk_done) {
+        thinking=false; think_steps=0;
         pending = pre_row = -1;
         if (const char* lf = env("M5N_LIVE"))   // (tests: NAME=VALUE lines read again before every prompt)
             if (std::FILE* f = std::fopen(lf, "r")) {
@@ -5333,6 +5416,18 @@ struct M5nServe : q4e::ServeEngine {
             }
             want.resize(k);
             want.push_back({end, SN_END});
+        }
+        // A variable tool result can begin far before the final 64-token tail.
+        // Capture at most one position just before the most recent TOOL_CALLS.
+        int v55_tool=-1;
+        if (env("M5N_V55_TOOL") && snap_new && n>=512 && E.lm==1 &&
+            M.cards[0].snapbuf.size()>=8 && snap_every>=1024) {
+            for (int j=n-128; j>=std::max(0,n-8192); --j) {
+                if (ids[j]!=9) continue;
+                const int target=(from+j)/8*8;
+                if (target-from>=512 && target%snap_every>=512) v55_tool=target;
+                break;
+            }
         }
         bool ended = false;   // the one at `end` was taken inside a chunk
         std::unique_ptr<Engine::ReadHold> hold;
@@ -5380,10 +5475,44 @@ struct M5nServe : q4e::ServeEngine {
                 if (pos + T > snap_at) T = snap_at - pos;
                 if (pos + T > ctx) throw std::runtime_error("the prompt is longer than the context");
                 const bool last = i + T == n;
-                next = E.run_chunk(ids + i, pos, T, last);
+                // Capture an aligned checkpoint before a short, variable question.
+                // Keep the original chunk and GEMM sizes and the final SN_END.
+                std::vector<Engine::SnapAt> tail;
+                // Only for the long arm: reuse a completed prefill chunk
+                // instead of splitting arithmetic inside the last chunk.
+                const bool boundary = env("M5N_V55_BOUNDARY") && E.idxs>0 &&
+                    from+n>=E.idxs && TC==1024 && snap_every==4096 &&
+                    E.lm==1 && snap_new && M.cards[0].snapbuf.size()>=8;
+                const int target = pos+((from+n-pos-64)/8)*8;
+                if (!boundary && snap_new && n>=512 && from+n>=2048 && E.lm==1 && M.cards[0].snapbuf.size()>=8 &&
+                    target-pos>=8 && target<pos+T && (target%snap_every)>128) {
+                    const int buf=snap_take(target,SN_FORK);
+                    if(buf>=0){
+                        tail.push_back({0,target-pos,buf});
+                        std::fprintf(stderr,"V53TAIL pos=%d read_end=%d\n",target,from+n);
+                    }
+                }
+                // Do not change the prefill tile. Existing tail takes priority.
+                if (tail.empty() && v55_tool-pos>=8 && v55_tool<pos+T &&
+                    (v55_tool-pos)%8==0 && pos+T-v55_tool>=8) {
+                    const int buf=snap_take(v55_tool,SN_FORK);
+                    if (buf>=0) {
+                        tail.push_back({0,v55_tool-pos,buf});
+                        std::fprintf(stderr,"V55_TOOL pos=%d read_end=%d\n",v55_tool,from+n);
+                    }
+                }
+                next = E.run_chunk(ids + i, pos, T, last, tail.empty()?nullptr:&tail);
                 toks.insert(toks.end(), ids + i, ids + i + T);
                 i += T;
                 if (!last && toks.size() % (size_t) snap_every == 0) snapshot();
+                else if (boundary && n>=TC && !last && n-i>=64 && n-i<64+TC && T==TC) {
+                    const int at=(int)toks.size();
+                    const int buf=snap_take(at,SN_FORK);
+                    if (buf>=0) {
+                        copy_states(buf,true);
+                        std::fprintf(stderr,"V55_BOUNDARY pos=%d read_end=%d\n",at,from+n);
+                    }
+                }
                 if (!chunk_done(i)) return -1;
                 continue;
             }
@@ -5416,6 +5545,12 @@ struct M5nServe : q4e::ServeEngine {
         pre_row = -1;
         if ((int) toks.size() + n > ctx) throw std::runtime_error("the context is full");
         if (n == 1) {
+            if (win[0]==34) {thinking=true; think_steps=0;}
+            if (win[0]==35) {thinking=false;}
+            if (thinking) {
+                ++think_steps;
+                if (think_steps==1) std::fprintf(stderr,"V54_GATE on=%d pos=%zu\n",int(use_adapter),toks.size());
+            }
             next[0] = step(win[0], true, true);
             pending = win[0];
             win_n = 0;
@@ -5547,6 +5682,17 @@ static int serve_main(int argc, char** argv) {
     std::fprintf(stderr,"V5ALL chunk=%d half=%d graph=%d wgraph=%d mtp=%d\n",chunk,E->pf_half,E->graphs,E->wgraph,int(M->mtp_il>=0));
     if (chunk > 0) CK(cudaHostAlloc((void**) &E->hembT, (size_t) chunk * N * 4, cudaHostAllocPortable));
     if (win) CK(cudaHostAlloc((void**) &E->hembW, (size_t) TWMAX * N * 4, cudaHostAllocPortable));
+    if (win || E->graphs || E->wgraph || M->mtp_il>=0 || env("M5N_LIVE") ||
+        env("M5N_STATE_LOAD") || env("M5N_STATE_SAVE") || !env("THINK_FILE") || !env("THINK_ON"))
+        throw std::runtime_error("V54 requires isolated serial verification, no graphs, MTP or state IO");
+    const std::string flag(env("THINK_ON"));
+    if(flag!="0" && flag!="1") throw std::runtime_error("invalid THINK_ON");
+    use_adapter=flag=="1";
+    for(int c=0;c<NC;++c){
+        CK(cudaSetDevice(c));
+        adapt(c,40,2,nullptr,nullptr,M->cards[c].st); // allocate before decoding, thinking=false
+    }
+    std::fprintf(stderr,"V54_SERIAL on=%d\n",int(use_adapter));
     M5nServe S(*M, *E, a.max_ctx);
     S.park_setup(a.cache_mib);
     if (env("M5N_STATE_LOAD")) S.state_io(env("M5N_STATE_LOAD"), false);
